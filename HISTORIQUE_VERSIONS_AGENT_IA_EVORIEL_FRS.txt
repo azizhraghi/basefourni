@@ -1,0 +1,287 @@
+====================================================================================================================================
+                              HISTORIQUE DÉTAILLÉ DES VERSIONS — AGENT IA EVORIEL FRS
+====================================================================================================================================
+
+************************************************************************************************************************************
+VERSION : V11
+DATE : 11/07/2026 à 23:47
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- Fallback URL : Fonction _fallback_url() générant une URL de source (Pappers, Infogreffe, INSEE, INPI, entreprises.gouv.fr, data.gouv.fr) à partir du SIREN pour chaque ligne du tableau de comparaison.
+- CSS iframe : Style complet embarqué dans render_comparison_table() (tableau, toast, liens) et render_voice_interface() (voice-btn, hover, listening).
+- CSS spinner, JSON, info/success/warning : Style pour stSpinner, stJson, st.info/st.success/st.warning.
+- Indicateur non-couleur daltoniens : Background tint (rgba) sur les cellules ok-val (vert) et err-val (orange) du tableau.
+MODIFIÉ :
+- Tab actif : Bordure inférieure bleue #63B3ED (au lieu de transparente).
+- Bouton CTA principal : couleur #F7FAFC (blanc) au lieu de #A0AEC0.
+- Couleur na-val : #A0AEC0 au lieu de #718096 (contraste 7.3:1 sur fond #1A202C).
+- Bordures input : #4A5568 au lieu de #2D3748 + focus ring bleu #63B3ED.
+- Badge sous-titre : 13px au lieu de 12px.
+- Zone upload : dashed #4A5568 au lieu de #2D3748.
+- <hr> : couleur #4A5568 au lieu de #2D3748, marges 32px -> 16px.
+- Infogreffe connector : url_source pré-populé avec l'URL de recherche avant tout fetch asynchrone.
+- Tableau comparaison : URL = s.get("url_source") or _fallback_url(...) — liens présents même si la source a timeouté ou n'est pas chargée.
+CORRIGÉ :
+- Iframes sans CSS : Le tableau de comparaison et le bouton vocal (composants st.components.html) s'affichaient en Times New Roman noir sur fond blanc — style inline ajouté dans les chaînes HTML.
+- Texte littéral <br> : st.markdown("<br>##### Établissements") sans unsafe_allow_html=True affichait <br> visible + ##### non parsé — séparé en deux appels st.markdown distincts.
+- Hover bouton CTA : couleur #CBD5E0 ajoutée au survol.
+SUPPRIMÉ :
+- (Aucune suppression)
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V11 (Session 2 — Correctifs affichage & normalisation)
+DATE : 12/07/2026 à 03:54
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- Fichiers Antigravity : 6 fichiers de suivi créés (HISTORIQUE, PLAN, CHRONO, ARCHITECTURE, JOURNAL, DESCRIPTIF).
+- normalizer.py : Chargement de cj_septembre_2022.xls (feuille Niveau III) via _load_cj_codes() au module load.
+MODIFIÉ :
+- insee.py : adresse_siege capturé depuis l'établissement siège (et non plus seulement adresse du SIREN).
+- normalizer.py : normalize_statut() retourne "Fermé" au lieu de "cessé" ou "Cessé".
+- app_V11.py : ⚠️ remplacé par ❌ pour "À CORRIGER" dans build_summary_fiche() et display_result().
+- app_V11.py : _count_etabs() retourne "X|Y" au lieu de "X/Y" — split sur "|" dans render_comparison_table().
+- app_V11.py : build_summary_fiche() : Statut normalisé via normalize_statut() ; Actif → vert (✅), Fermé → rouge (❌).
+- app_V11.py : render_comparison_table() : CSS .statut-actif (vert) et .statut-ferme (rouge) ; Nb Etbs split avec spans colorés.
+- app_V10.py : Mêmes correctifs que V11 (❌, Nb Etbs |, statut couleurs, normalize_statut, CSS iframe).
+- insee.py : _fetch_with_key() et _fetch_fallback() : statut "cessé" → "fermé".
+CORRIGÉ :
+- Statut non normalisé : "cessé" n'était jamais converti en "fermé" dans l'INSEE et le normalizer.
+- Tableau comparaison V10 : aucune CSS dans l'iframe — style block ajouté.
+SUPPRIMÉ :
+- (Aucune suppression)
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V12 — Mapping juridique INPI
+DATE : 12/07/2026 à 04:15
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- normalizer.py : INPI_CODES_ABREV hardcodé (197 codes, plus de chargement Excel). Fichier
+  "liste cat rais social.xlsx" retiré des dépendances d'exécution.
+MODIFIÉ :
+- normalizer.py : normalize_forme_juridique() interroge INPI_CODES_ABREV pour les codes
+  numériques, puis CJ_CODES en fallback. Ex: "5710" → "SAS".
+- normalizer.py : _load_inpi_codes() supprimée, INPI_CODES_ABREV = {...} directement dans le code.
+- comparator.py : ecarts pour forme_juridique utilise normalize_forme_juridique(source_val)
+  pour afficher "SAS" au lieu du code brut "5710".
+CORRIGÉ :
+- Forme juridique "5710" affichée brute dans les écarts de la fiche de synthèse.
+SUPPRIMÉ :
+- _load_inpi_codes() (remplacé par dict hardcodé).
+- Dépendance openpyxl pour le chargement INPI (runtime).
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V13 — Code Établissement NIC + Adresse différente gras/couleur + nouvelles formes juridiques
+DATE : 12/07/2026 à 05:30
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- app_V12.py : _get_nic() fonction robuste qui extrait le NIC (5 derniers chiffres du SIRET)
+  en priorité depuis siret_siege, puis fallback sur la liste des établissements.
+- CSS .err-val-bold : classe pour adresses discordantes (gras #FF6B35 sur fond rgba(255,107,53,0.15)).
+- CSS .code-et : style gras + letter-spacing pour la colonne Code Établissement.
+- normalizer.py : 20 nouvelles formes juridiques (SC, SCS, SCOOP, SEM, SCOP, SICA, SIVU, SIVOM,
+  CCAS, SDIS, SCEA, EARL, GAEC, GFA, SCPI, SAM, EPIC, EPA, SE, SCS).
+- normalizer.py : Code INPI 6599 → SCS ajouté dans INPI_CODES_ABREV.
+MODIFIÉ :
+- app_V12.py : colonne "Etbs" renommée "Code Et." dans le tableau comparatif (FIXED_COLS,
+  COMPARE_MAP, table_data).
+- app_V12.py : _get_nic() utilisée pour les sources au lieu de _nic() simple → le NIC est
+  toujours affiché, même pour les établissements fermés (fallback établissements).
+- app_V12.py : Adresse différente → cellule marquée err-val-bold (gras, orange vif) au lieu
+  du simple err-val (orange clair).
+- app_V12.py : Tableau des établissements : colonne "Etbs" renommée "Code Et.".
+- PLAN_MODIFICATIONS, ARCHITECTURE, HISTORIQUE : version V13 documentée.
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V10
+DATE : 11/07/2026 à 23:47 (Session 1) + 12/07/2026 (Session 2)
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- Fallback URL : Fonction _fallback_url() identique à V11.
+- CSS iframe : style block ajouté dans render_comparison_table().
+MODIFIÉ :
+- Tableau comparaison : URL = s.get("url_source") or _fallback_url(...).
+- ❌ remplace ⚠️ pour À CORRIGER dans build_summary_fiche() et display_result().
+- _count_etabs() retourne "X|Y" au lieu de "X/Y".
+- build_summary_fiche() : Statut normalisé via normalize_statut().
+- render_comparison_table() : CSS statut-actif/statut-ferme + Nb Etbs split.
+- Statut tableau normalisé via normalize_statut().
+CORRIGÉ :
+- Texte littéral <br> : idem V11.
+SUPPRIMÉ :
+- (Aucune suppression)
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V18 — Session 2 — Présentation fiche de synthèse
+DATE : 12/07/2026
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- build_summary_fiche : paramètre source_results pour données INPI + établissements par source
+- .fiche-value : span englobant valeur + détail (flex 1)
+- .fiche-sub : style gris pour infos additionnelles (établissements par source)
+- Ligne "API INPI" : affiche ✓ OK ou ⚠ pas de données + message d'erreur
+- Ligne "Établissements" : décompte par source "Source: X | Y"
+MODIFIÉ :
+- build_summary_fiche : espacement largeur colonne (min-width:200px sur .fiche-label)
+- .fiche-detail : display block (passe en dessous de la valeur, pas à côté)
+- Code établissement (verdict NON TROUVÉ) : "fermé" au lieu de "non trouvé"
+- Statut (verdict NON TROUVÉ) : "Non conforme" au lieu de "non trouvé"
+- display_result() : passe res["source_results"] à build_summary_fiche
+CORRIGÉ :
+- Fiche illisible quand écarts longs : passage en display block
+- Statut non trouvé affichait "non trouvé" au lieu de "Non conforme"
+SUPPRIMÉ :
+- (Aucune suppression)
+
+************************************************************************************************************************************
+VERSION : V18 — Session 1 — INPI API REST RNE (fin du scraping Playwright)
+DATE : 12/07/2026
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- connectors/inpi.py : Nouveau connecteur utilisant l'API REST RNE (POST /api/sso/login + GET /api/companies/{siren})
+  au lieu du scraping Playwright. Authentification SSO avec INPI_LOGIN/INPI_PASSWORD.
+- Session requests persistante avec cache de token JWT (expiration 1h, re-login automatique).
+- Gestion des erreurs : 404, 401 (re-login), timeout, connection error.
+- _build_adresse() : construction d'adresse normalisée depuis les champs structurés de l'API.
+MODIFIÉ :
+- connectors/inpi.py : Réécriture complète (~200 lignes) — suppression de tout le code async/Playwright/BeautifulSoup.
+- config.py : Suppression des paramètres de scraping obsolètes (SCRAPING_DELAY_MIN/MAX, HEADLESS_BROWSER, PRIVATE_BROWSING, SCRAPING_TIMEOUT).
+- app_V17.py → app_V18.py : Titre mis à jour (Agent IA V18).
+- launch.bat V18 + launch.bat racine : app_V18.py en tête de détection.
+- Documentation technique : flux INPI mis à jour (API REST au lieu de scraping).
+CORRIGÉ :
+- INPI n'est plus bloqué par Cloudflare (fin du scraping).
+- Plus d'erreur asyncio dans threads (fin de loop.run_until_complete).
+- Plus de dépendance Chromium/Patchright pour INPI.
+SUPPRIMÉ :
+- Tout le code de scraping Playwright dans inpi.py (~260 lignes).
+- Dépendances scraping config (SCRAPING_DELAY_MIN/MAX, HEADLESS_BROWSER, PRIVATE_BROWSING).
+- from patchright.async_api import async_playwright dans inpi.py.
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V18 — Session 3 — Credentials API (clé d'intégration INSEE + SSO INPI)
+DATE : 12/07/2026
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- INSEE_API_INTEGRATION_KEY dans config.py : clé d'intégration INSEE (header X-INSEE-Api-Key-Integration).
+- insee.py : _fetch_with_integration_key() — nouveau mode utilisant la clé d'intégration (prioritaire).
+- insee.py : _parse_siret_response() — parsing extrait et partagé entre clé d'intégration et OAuth2.
+MODIFIÉ :
+- insee.py : fetch_company() priorise clé d'intégration > OAuth2 > fallback API publique.
+- insee.py : _parse_siret_response() — SIREN récupéré depuis etablissements[0].siren (pas uniteLegale),
+  dénomination depuis uniteLegale.denominationUniteLegale (pas periodesUniteLegale absentes dans /siret),
+  siège via nicSiegeUniteLegale (pas etablissementSiege booléen absent des 1ères pages).
+- inpi.py : champ login API changé de "email" à "username" — SSO INPI fonctionnel.
+- inpi.py : _extract_data() réécrite pour correspondre à la structure réelle de l'API RNE
+  (formality.content.personneMorale.identite.entreprise + etablissementPrincipal + autresEtablissements[]).
+CORRIGÉ :
+- INPI : login SSO échouait (champ "email" au lieu de "username") — 400 Bad Request.
+- INPI : données non trouvées car structure _extract_data() ne correspondait pas à l'API réelle.
+- INSEE : SIREN None (lu dans uniteLegale au lieu de etablissements[0].siren).
+- INSEE : Siege None (car etablissementSiege pas dans les 20 premières pages).
+SUPPRIMÉ :
+- (Aucune suppression)
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V16 — Correctifs connecteurs INSEE & INPI + Affichage erreurs
+DATE : 12/07/2026
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- inpi.py : Import patchright (au lieu de playwright) — correction import manquant.
+- insee.py : OAuth2 client-credentials flow (token endpoint) + INSEE_API_SECRET dans config.py.
+- app_V16.py : Colonne "Erreur" dans le tableau de comparaison (FIXED_COLS, table_data).
+- render_comparison_table() : CSS .err-msg pour afficher les messages d'erreur des connecteurs.
+MODIFIÉ :
+- inpi.py : from playwright.async_api → from patchright.async_api.
+- insee.py : _fetch_with_key() utilise un token OAuth2 valide (POST api.insee.fr/token) au lieu de Bearer direct.
+- app_V16.py : table_data inclut désormais le champ "Erreur".
+- launch.bat V15 → V16 : liste prioritaire app_V16.py.
+- launch.bat racine : app_V16.py en tête.
+CORRIGÉ :
+- INPI : ImportError "No module named 'playwright'".
+- INSEE : Échec API 401 (Bearer token invalide).
+- Tableau : erreurs des connecteurs silencieuses.
+SUPPRIMÉ :
+- (Aucune suppression)
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V17 — Interface vocale améliorée (animation pulse, feedback temps réel)
+DATE : 12/07/2026
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- CSS animation pulse : @keyframes pulse + .voice-btn-listening (box-shadow rouge pulsant).
+- CSS animation blink : @keyframes blink pour le point rouge clignotant "J'écoute...".
+- .voice-dot : point rouge animé pendant l'enregistrement.
+- .voice-transcript : affichage du texte transcrit entre guillemets "« ... »".
+- Classes .voice-status-idle/listening/done/error : états visuels clairs.
+- fillChat_{ck}() : fonction dédiée de remplissage fiable du textarea (value + input + change events).
+MODIFIÉ :
+- render_voice_interface() : réécriture complète avec états distincts (idle/listening/done/error).
+- Bouton vocal : passe de "🎙 Poser une question" → "<point rouge> Arrêter" → "🎙 Poser une question".
+- Message d'état : "J'écoute... Parlez maintenant" (rouge) → "✓ Transcrit — appuyez sur Entrée" (vert).
+- Gestion erreurs : messages personnalisés (pas de parole, micro refusé, etc.).
+- Remplissage textarea : remplacement de Object.getOwnPropertyDescriptor par i.value + events input/change.
+CORRIGÉ :
+- Remplissage du chat input : Object.getOwnPropertyDescriptor(...).set.call() remplacé par i.value = text + dispatchEvent.
+SUPPRIMÉ :
+- (Aucune suppression)
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+************************************************************************************************************************************
+VERSION : V19 — Refonte anti-bot human-in-the-loop (INPI, Pappers, Infogreffe)
+DATE : 12/07/2026
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- connectors/base.py : Classe InteractiveConnector avec open_browser() (Playwright headed, visible, 10s timeout)
+  et scrape_and_close() (fermeture automatique du browser après scraping).
+- connectors/base.py : Méthode parse_from_html() — méthode abstraite pour le parsing selectolax.
+- connectors/__init__.py : Exports BaseConnector, InteractiveConnector, EMPTY_RESULT_TEMPLATE.
+- app_V12.py : get_interactive_connectors() retournant les connecteurs INTERACTIF (INPI, Pappers, Infogreffe).
+- app_V12.py : Section UI "Validation Humaine 🔴🟡🟢" : boutons "Ouvrir" → Playwright headed → user résout anti-bot
+  → "Scraper & Fermer" → résultats mis en cache dans st.session_state.
+- app_V12.py : Trois états de validation : 🔴 Non résolu, 🟡 Résolu (non scrapé), 🟢 Scrapé.
+- app_V12.py : Cache session (source_results_interactive) évitant de rescraper après re-render Streamlit.
+- app_V12.py : get_connectors() simplifié — ne retourne que les connecteurs AUTO (INSEE, entreprises.gouv, data.gouv).
+MODIFIÉ :
+- connectors/inpi.py : Refonte complète — hérite de InteractiveConnector, parse_from_html() avec selectolax
+  au lieu de furtivité/Playwright/BeautifulSoup. Tout l'ancien code de scraping/furtivité supprimé.
+- connectors/pappers.py : Refonte complète — hérite de InteractiveConnector, parse_from_html() avec selectolax
+  au lieu de Playwright/2Captcha. CompanyData supprimée. Sélecteurs CSS marqués #TODO.
+- connectors/infogreffe.py : Refonte complète — hérite de InteractiveConnector, parse_from_html() avec selectolax
+  au lieu de Playwright/2Captcha. CompanyData supprimée. URL directe simplifiée (pas d'étape recherche).
+  Sélecteurs CSS marqués #TODO.
+- app_V12.py : get_connectors() ne retourne plus INPI/Pappers/Infogreffe en auto.
+- ARCHITECTURE_AGENT_IA_EVORIEL_FRS.txt : mise à jour V19.
+CORRIGÉ :
+- Connexion Playwright lancée 3 fois (une par connecteur) au lieu d'une seule ouverture partagée.
+- Infogreffe : étape recherche supprimée (URL directe entreprise-societe/{siren}).
+SUPPRIMÉ :
+- Dépendances : 2captcha-python, patchright, tenacity (supprimées du code et des imports).
+- pappers.py : Classes CompanyData, PappersConnector (ancien), 2Captcha.
+- infogreffe.py : Classes CompanyData, InfogreffeConnector (ancien), 2Captcha.
+- inpi.py : Classes EnhancedINPIConnector, tout le code furtivité async/Playwright/BeautifulSoup.
+- base.py : Ancien code spécifique aux connecteurs (remplacé par InteractiveConnector).
+- app_V12.py : Import patchright, 2captcha, tenacity supprimés.
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V05 à V09
+DATE : (Versions antérieures — non tracées par ce journal)
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- (Versions antérieures — voir historique git ou fichiers d'archive)
+MODIFIÉ :
+- (Versions antérieures)
+CORRIGÉ :
+- (Versions antérieures)
+SUPPRIMÉ :
+- (Versions antérieures)
+------------------------------------------------------------------------------------------------------------------------------------

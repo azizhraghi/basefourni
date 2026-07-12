@@ -1,0 +1,465 @@
+====================================================================================================================================
+                              ARCHITECTURE APPLICATIVE — AGENT IA EVORIEL FRS
+====================================================================================================================================
+Version courante    : V19
+Dernière mise à jour: 12/07/2026
+Nombre de modules   : 5
+====================================================================================================================================
+
+====================================================================================================================================
+CHANGELOG ARCHITECTURE
+====================================================================================================================================
+V19   — 12/07/2026 : Refonte anti-bot human-in-the-loop | InteractiveConnector | selectolax unifié | 2Captcha/patchright/tenacity supprimés
+V18   — 12/07/2026 : INPI API REST RNE (fin du scraping Playwright) | V18 créé
+V18s2 — 12/07/2026 : Fiche synthèse : espacement colonne, fermé/Non conforme, statut INPI, étabs par source
+V18s3 — 12/07/2026 : Credentials API (clé d'intégration INSEE + SSO INPI) | Parsing /siret corrigé | 124 étabs INPI
+V17   — 12/07/2026 : Interface vocale améliorée (animation pulse, feedback temps réel)
+V16   — 12/07/2026 : INPI import patchright fix | INSEE OAuth2 | Affichage erreurs tableau
+V13   — 12/07/2026 à 05:30 : Code Établissement NIC 5ch + adresse différente gras/couleur + nouvelles formes juridiques
+V12   — 12/07/2026 à 04:15 : INPI mapping juridique (liste cat rais social.xlsx) | normalize_forme_juridique priorité INPI > CJ
+V11/V10 — 12/07/2026 à 03:54 : INSEE adresse_siege + cessé→fermé | normalizer XLS + normalize_statut | ❌ emoji | statut colors | Nb Etbs | | V10 synced
+V11   — 11/07/2026 à 23:47 : Design global | Connecteurs | Tableau comparaison | Fallback URL | Iframes CSS
+====================================================================================================================================
+
+====================================================================================================================================
+PARTIE 1 — ARCHITECTURE GLOBALE
+====================================================================================================================================
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+1.1 CARTOGRAPHIE DES MODULES ET LEURS LIAISONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                         app_V19.py (ENTREE PRINCIPALE)                         │
+│                      Streamlit UI — 3 onglets, orchestration                    │
+└────┬──────┬──────┬──────┬──────────────────────┬──────────────────────────────┘
+     │      │      │      │                      │
+     ▼      ▼      ▼      ▼                      ▼
+┌────────┐┌────┐┌────┐┌────────┐         ┌──────────────┐
+│ CONNEC-││CORE││EX- ││CONFIG  │         │ .streamlit/  │
+│ TORS   ││    ││PORT││(clés)  │         │ config       │
+└────────┘└────┘└────┘└────────┘         └──────────────┘
+     │      │
+     │      ├── comparator.py (comparaison déterministe)
+     │      ├── llm_helper.py (Groq → Mistral)
+     │      ├── normalizer.py (normalisation SIREN, adresse, forme, INPI+CJ codes)
+     │      └── base.py (BaseConnector + InteractiveConnector)
+     │
+     ├── insee.py       (API Sirene V3.11 + fallback) — AUTO
+     ├── entreprises_gouv.py (annuaire officiel) — AUTO
+     ├── data_gouv.py   (API recherche-entreprises) — AUTO
+     ├── inpi.py        (validation humaine anti-bot) — INTERACTIF
+     ├── pappers.py     (validation humaine anti-bot) — INTERACTIF
+     └── infogreffe.py  (validation humaine anti-bot) — INTERACTIF
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+1.2 CARTOGRAPHIE DES LIAISONS ENTRE ONGLETS / PAGES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Onglet 1 (Recherche Unitaire)  ──> display_result() ──> verdict + fiche + tableau + établissements + validation interactive + chat
+Onglet 2 (Traitement en Lot)   ──> process_company() ──> export Excel + résumé par lot (auto uniquement)
+Onglet 3 (Assistant IA)        ──> render_chat_interface() ──> chat_about_company() (LLM)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+1.3 SCHEMA DES FLUX DE DONNEES ENTRE MODULES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[Excel Row] ──> process_company() ──> ThreadPoolExecutor(4) ──> 3 connecteurs AUTO (INSEE, entreprise.gouv, data.gouv)
+       │                                                              │
+       │                                                              ▼
+       │                                              source_results[] (dicts normalisés)
+       │                                                              │
+       └────────────────────────────┬─────────────────────────────────┘
+                                    ▼
+                          comparison = compare_company(excel, sources)
+                                    │
+                                    ├── verdict_global (CORRECTE / À CORRIGER / NON TROUVÉ)
+                                    ├── fields (par champ : raison sociale, SIREN, adresse...)
+                                    └── resume_html (résumé LLM)
+                                    │
+                                    ▼
+                            ┌───────────────────┐
+                            │  display_result() │ ──> UI Streamlit (comparaison AUTO)
+                            └───────────────────┘
+                                    │
+                            ┌───────────────────────────────┐
+                            │  Section validation humaine    │
+                            │  INPI, Pappers, Infogreffe     │
+                            │  1. Ouvrir → Playwright headed │
+                            │  2. User résout anti-bot       │
+                            │  3. Scraper → parse selectolax │
+                            └───────────────────────────────┘
+                                    │
+                                    ▼
+                            Résultats enrichis (AUTO + INTERACTIF)
+                            export_to_excel() ──> Fichier .xlsx
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+1.4 FONCTIONS TRANSVERSES (CROSS-CUTTING)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Nom fonction            | Modules appelants              | Rôle
+------------------------|--------------------------------|------------------------------
+run_connector()         | process_company()              | Lance connecteur auto avec timeout
+_fallback_url()         | display_result()               | Génère URL source de secours
+_count_etabs()          | display_result()               | Compte établissements actifs/fermés
+_clean_adresse()        | display_result()               | Nettoie l'adresse du SIRET résiduel
+_format_forme()         | display_result()               | Normalise la forme juridique
+extract_from_free_text()| Tab 1                          | Extraction IA depuis texte libre
+chat_about_company()    | Tab 1, Tab 3                   | Chat contextuel LLM
+render_voice_interface()| Tab 1, Tab 3                   | Composant vocal iframe
+empty_result()          | Tous connecteurs               | Résultat vide normalisé
+open_browser()          | InteractiveConnector           | Lance Playwright headed
+scrape_and_close()      | InteractiveConnector           | Récupère HTML et parse
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+1.5 FLUX DE NAVIGATION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[AUTHENTIFICATION] ──> Tab 1 (Recherche) ──> [Résultat AUTO] ──> [Validation INTERACTIVE] ──> [Résultat complet] ──> Tab 3 (Chat) ──> [Export]
+                                    │
+                                    └──> Tab 2 (Lot) ──> [Résultats lot] ──> [Export Excel]
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+1.6 ANOMALIES / POINTS D'ATTENTION
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[✓] V19 — InteractiveConnector : nouveau type de connecteur avec validation humaine anti-bot.
+     Cycle de vie : open_browser() → user résout → scrape_and_close() → parse_from_html().
+[✓] V19 — Playwright headed : les fenêtres Playwright sont visibles (headless=False) pour que
+     l'utilisateur puisse résoudre les CAPTCHA/Cloudflare manuellement.
+[✓] V19 — 20 secondes max : timeout de validation humaine (VALIDATION_TIMEOUT_SECONDS = 20).
+[✓] V19 — Simplification Infogreffe : URL directe /entreprise-societe/{siren} au lieu de la
+     double étape recherche → fiche.
+[✓] V19 — selectolax unifié : tous les connecteurs utilisent selectolax (BeautifulSoup retiré).
+[✓] V19 — BaseConnector harmonisé : Pappers et Infogreffe retournent désormais des dict normalisés
+     (plus de dataclass CompanyData). Conversion __dict__ supprimée.
+[✓] V19 — Dépendances nettoyées : 2captcha-python, patchright, tenacity supprimés.
+     Reste : playwright, selectolax.
+[⚠] Pappers/Infogreffe/INPI : sélecteurs CSS parse_from_html marqués TODO — à déterminer
+     par inspection DOM lors d'une session de test.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+1.7 DIAGRAMME D'ARCHITECTURE DETAILLE (vue d'ensemble)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          NAVIGATEUR (Client Streamlit)                       │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │  app_V19.py                                                          │   │
+│  │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐                     │   │
+│  │  │  Tab 1      │ │  Tab 2      │ │  Tab 3      │                     │   │
+│  │  │  Recherche  │ │  Traitement │ │  Assistant  │                     │   │
+│  │  └──────┬──────┘ └──────┬──────┘ └──────┬──────┘                     │   │
+│  │         │               │               │                            │   │
+│  │         ▼               ▼               ▼                            │   │
+│  │  display_result()  process_company()  chat_about_company()           │   │
+│  │  + validation IA   (auto uniquement)                                 │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+│                           │                                                  │
+│                           ▼                                                  │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │  Connecteurs AUTO (ThreadPoolExecutor 4 workers, timeout 6s)         │   │
+│  │  ┌──────┐ ┌──────────┐ ┌─────────┐                                  │   │
+│  │  │INSEE │ │Entr.gouv │ │Data.gouv│                                  │   │
+│  │  │(6s)  │ │(6s)      │ │(6s)     │                                  │   │
+│  │  └──┬───┘ └────┬─────┘ └────┬────┘                                  │   │
+│  │     │requests  │requests    │requests                                │   │
+│  │     ▼          ▼            ▼                                        │   │
+│  │  ┌────────────────────────────────────────────────────────────────┐   │   │
+│  │  │         source_results[] : lexique pivot normalisé              │   │   │
+│  │  └────────────────────────────────────────────────────────────────┘   │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+│                           │                                                  │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │  Connecteurs INTERACTIFS (validation humaine, un par un)             │   │
+│  │  ┌──────────┐ ┌────────┐ ┌───────────┐                              │   │
+│  │  │INPI      │ │Pappers │ │Infogreffe │                              │   │
+│  │  │Playwright│ │Playwright│ │Playwright│                              │   │
+│  │  │headed    │ │headed   │ │headed     │                              │   │
+│  │  │selectolax│ │selectolax│ │selectolax │                              │   │
+│  │  └────┬─────┘ └────┬────┘ └─────┬─────┘                              │   │
+│  │       │            │            │                                    │   │
+│  │       ▼            ▼            ▼                                    │   │
+│  │  ┌────────────────────────────────────────────────────────────────┐   │   │
+│  │  │         source_results[] enrichi (AUTO + INTERACTIF)            │   │   │
+│  │  └────────────────────────────────────────────────────────────────┘   │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+│                           │                                                  │
+│                           ▼                                                  │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │  core/                                                               │   │
+│  │  comparator.py  ──> compare_company()                               │   │
+│  │  llm_helper.py  ──> extract / summary / chat (Groq > Mistral)       │   │
+│  │  normalizer.py  ──> normalize_forme_juridique() [INPI + CJ codes]   │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+│                           │                                                  │
+│                           ▼                                                  │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │  export/                                                              │   │
+│  │  excel_exporter.py  ──> export_to_excel() : 3 feuilles .xlsx         │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+====================================================================================================================================
+PARTIE 2 — MODULES
+====================================================================================================================================
+
+====================================================================================================================================
+MODULE : APPLICATION PRINCIPALE (app_V19.py)
+Depuis : V05       Dernière MAJ : V19 — 12/07/2026
+====================================================================================================================================
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+APPLICATION PRINCIPALE — 1. LAYOUT DE L'INTERFACE
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+┌───────────────────────────────────────────────────────────────────────────────┐
+│  [Header] Agent IA V19 - Audit & Corroboration  [Badge] 4-6 sources · Val. IA │
+├───────────────────────────────────────────────────────────────────────────────┤
+│  [Tab 1: Recherche Unitaire]  [Tab 2: Traitement en Lot]  [Tab 3: Assistant]  │
+├───────────────────────────────────────────────────────────────────────────────┤
+│  Tab 1 (actif) :                                                              │
+│  ┌──── Card ─────────────────────────────────────────────────────────────┐    │
+│  │  [SIREN input]  [Raison sociale input]                                │    │
+│  │  [Texte libre textarea]                                               │    │
+│  │  [🔍 Vérifier]                                                        │    │
+│  └───────────────────────────────────────────────────────────────────────┘    │
+│                                                                               │
+│  [Verdict: ✅/❌/❌] [Temps estimé: X min]                                    │
+│  [Résumé LLM]                                                               │
+│  [Fiche de synthèse: 6 champs]                                              │
+│  [Tableau comparaison AUTO: iframe 3 sources + Excel]                        │
+│  [Établissements: dataframe filtrable]                                       │
+│  ─── Sources avec vérification anti-bot ───                                   │
+│  [INPI] 🔴 [Ouvrir]  |  [Pappers] 🔴 [Ouvrir]  |  [Infogreffe] 🔴 [Ouvrir] │
+│  [Chat assistant + mic] [Télécharger rapport]                                │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+APPLICATION PRINCIPALE — 2. MODELE DE DONNEES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+{
+  last_single_result: {
+    excel_row: {siren, raison_sociale, siret, forme_juridique, adresse, statut},
+    source_results: {INSEE: {...}, entreprises.gouv.fr: {...}, data.gouv.fr: {...}, ...},
+    comparison: {verdict_global, fields: {...}, resume: "..."},
+    resume: "..."
+  },
+  validation_status: {"INPI": "non_validé"|"en_cours"|"validé", ...},
+  interactive_results: {"INPI": {...}, ...},  (dict normalisé)
+  interactive_connectors: {"INPI": INPIConnector(), ...},
+  last_single_time: float,
+  batch_results: [...],
+}
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+APPLICATION PRINCIPALE — 3. LIAISONS ENTRANTES / SORTANTES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[config.py] ──> app_V19.py : MAX_BATCH_SIZE, clés API (via os.environ)
+[connectors] ──> app_V19.py : fetch_company(siren, raison) -> dict (auto) / open_browser + scrape_and_close (interactif)
+[core] ──> app_V19.py : compare_company(), extract_from_free_text(), chat_about_company()
+[export] ──> app_V19.py : export_to_excel()
+[app_V19.py] ─> UI Streamlit (st.*)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+APPLICATION PRINCIPALE — 4. ARBRE D'APPELS DES FONCTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+st.button("🔍 Vérifier")
+└── process_company(excel_row)
+    ├── get_connectors() -> liste 3 connecteurs AUTO
+    ├── ThreadPoolExecutor(4)
+    │   └── run_connector(c, siren, raison, 6) x3
+    │       └── c.fetch_company(siren, raison) -> dict
+    ├── compare_company(excel_row, source_results)
+    ├── generate_summary(comparison)
+    └── -> {excel_row, source_results, comparison, resume}
+        └── display_result(result, time)
+            ├── calculate_human_time()
+            ├── build_summary_fiche(cmp, excel)
+            ├── render_comparison_table()
+            │   └── components.html() [iframe]
+            └── Section validation interactive
+                ├── get_interactive_connectors() -> 3 connecteurs INTERACTIFS
+                ├── st.button("Ouvrir INPI") -> connector.open_browser(url)
+                ├── st.button("Scraper INPI") -> connector.scrape_and_close(siren) -> dict
+                ├── compare_company() mis à jour avec nouvelles données
+                └── st.rerun() -> affichage enrichi
+            └── render_chat_interface()
+                ├── render_voice_interface() [iframe]
+                └── chat_about_company() [LLM]
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+APPLICATION PRINCIPALE — 5. FLUX DE DONNEES DETAILLE
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+1. Utilisateur saisit SIREN ou texte libre
+2. Si texte libre : extract_from_free_text() (Groq) -> {siren, raison, ...}
+3. process_company() lance 3 connecteurs AUTO en parallèle (max 4 workers, timeout 6s)
+4. Chaque connecteur retourne dict normalisé selon template (base.py)
+5. compare_company() croise AUTO + Excel
+6. display_result() affiche les résultats AUTO
+7. Section interactive affiche INPI, Pappers, Infogreffe avec statut 🔴🟡🟢
+8. Utilisateur clique "Ouvrir" -> Playwright headed -> fenêtre visible
+9. Utilisateur résout le CAPTCHA/Cloudflare manuellement
+10. Utilisateur clique "Scraper" -> scrape_and_close() -> parse_from_html() -> dict
+11. Résultat ajouté à source_results, comparaison recalculée, affichage mis à jour
+12. Export Excel disponible (AUTO + INTERACTIF)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+APPLICATION PRINCIPALE — 6. MAPPING DES COULEURS ET STYLES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Élément                 | Style / Couleur                         | Condition / Rôle
+------------------------|-----------------------------------------|---------------------------
+Validation 🔴🟡🟢      | Rouge/Orange/Vert dans l'UI              | Statut validation interactive
+... (inchangé depuis V18)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+APPLICATION PRINCIPALE — 7. INTEGRATION FUTURE (prevue)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[ ] [V19] Déterminer les sélecteurs CSS réels pour Pappers, Infogreffe, INPI (parse_from_html)
+[ ] [V19] Gérer pagination établissements Pappers (clic "Voir plus" répété) dans parse_from_html
+
+====================================================================================================================================
+FIN MODULE : APPLICATION PRINCIPALE
+====================================================================================================================================
+
+====================================================================================================================================
+MODULE : CONNECTEURS
+Depuis : V05       Dernière MAJ : V19 — 12/07/2026
+====================================================================================================================================
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CONNECTEURS — 1. LAYOUT DE L'INTERFACE
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+(N/A — pas d'interface, modules de données)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CONNECTEURS — 2. MODELE DE DONNEES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+TEMPLATE COMMUN (base.py EMPTY_RESULT_TEMPLATE):
+{
+  raison_sociale: null|str, siren: null|str, siret_siege: null|str,
+  forme_juridique: null|str, adresse_siege: null|str, statut: null|"Actif"|"Fermé",
+  date_creation: null|str, date_fermeture: null|str, capital_social: null|float,
+  code_ape: null|str, etablissements: [{siret, adresse, est_siege, statut, date_fermeture}],
+  source: null|str, url_source: null|str, date_extraction: null|str, erreur: null|str
+}
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CONNECTEURS — 3. LIAISONS ENTRANTES / SORTANTES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Connecteurs AUTO appelés par process_company() avec (siren, raison_sociale) via run_connector()
+Connecteurs INTERACTIFS appelés par UI avec open_browser(url) + scrape_and_close(siren) / fetch_company()
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CONNECTEURS — 4. ARBRE D'APPELS DES FONCTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+— Connecteurs AUTO (BaseConnector) —
+run_connector(c, siren, raison, timeout)
+├── Si c.fetch_company est async :
+│   ├── asyncio.new_event_loop() -> thread -> loop.run_until_complete(coro)
+│   └── TimeoutError si thread.join(timeout) dépasse
+└── Si synchrone : c.fetch_company(siren, raison)
+
+— Connecteurs INTERACTIFS (InteractiveConnector) —
+connector.open_browser(url)
+└── asyncio.run(_open_async(url))
+    ├── async_playwright().__aenter__() → _pw
+    ├── _pw.chromium.launch(headless=False) → _browser
+    └── _browser.new_page().goto(url)
+
+connector.scrape_and_close(siren)
+└── loop.run_until_complete(_scrape_async(siren))
+    ├── asyncio.sleep(0.3)
+    ├── _page.content() → html
+    ├── _browser.close() + _pw.__aexit__()
+    └── parse_from_html(html, siren) → dict normalisé
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CONNECTEURS — 5. FLUX DE DONNEES DETAILLE
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+— Connecteurs AUTO (sans clé nécessaire) —
+INSEE (API Sirene V3.11 + fallback) :
+  1. Appel API avec clé Bearer ou clé d'intégration
+  2. Si échec → fallback API publique recherche-entreprises
+  3. Normalise et retourne dict
+
+EntreprisesGouv (API publique) :
+  1. Appel API recherche-entreprises.api.gouv.fr
+  2. Retourne données normalisées
+
+DataGouv (API publique) :
+  1. Appel API recherche-entreprises.api.gouv.fr
+  2. Retourne données normalisées
+
+— Connecteurs INTERACTIFS (validation humaine) —
+INPI (Playwright headed + selectolax) :
+  1. get_target_url(siren) → https://data.inpi.fr/entreprises/{siren}
+  2. User ouvre, résout Cloudflare Turnstile manuellement
+  3. scrape_and_close() → parse_from_html() (selectolax)
+
+Pappers (Playwright headed + selectolax) :
+  1. get_target_url(siren, raison) → https://www.pappers.fr/entreprise/{slug}-{siren}
+  2. User ouvre, résout CAPTCHA manuellement
+  3. scrape_and_close() → parse_from_html() (selectolax)
+
+Infogreffe (Playwright headed + selectolax) :
+  1. get_target_url(siren) → https://www.infogreffe.fr/entreprise-societe/{siren}
+  2. User ouvre, résout anti-bot manuellement
+  3. scrape_and_close() → parse_from_html() (selectolax)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CONNECTEURS — 6. MAPPING DES COULEURS ET STYLES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+(N/A — pas d'interface)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CONNECTEURS — 7. INTEGRATION FUTURE (prevue)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+[ ] Déterminer sélecteurs CSS réels pour parse_from_html() de Pappers, Infogreffe, INPI
+[ ] Gérer pagination établissements Pappers (clic "Voir plus" répété)
+
+====================================================================================================================================
+FIN MODULE : CONNECTEURS
+====================================================================================================================================
+
+====================================================================================================================================
+MODULE : CORE (comparaison & LLM)
+Depuis : V05       Dernière MAJ : V12 — 12/07/2026 à 04:15
+====================================================================================================================================
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CORE — 1. LAYOUT DE L'INTERFACE
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+(N/A — modules de logique métier)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CORE — 2. MODELE DE DONNEES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+compare_company() -> {
+  verdict_global: "CORRECTE"|"À CORRIGER"|"NON TROUVÉ",
+  fields: {
+    raison_sociale: {valeur_excel, valeur_sources, ecarts, confirmations, verdict},
+    siren: {...},
+    siret_siege: {...},
+    forme_juridique: {...},
+    adresse_siege: {...},
+    statut: {...}
+  }
+}
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CORE — 3. LIAISONS ENTRANTES / SORTANTES
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Entrée : excel_row + source_results (depuis process_company ou display_result)
+Sortie : comparison dict (pour display_result, export, chat)
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CORE — 4. ARBRE D'APPELS DES FONCTIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+extract_from_free_text(texte)
+└── LLM cascade : Groq (llama-3.3-70b) -> si échec -> Mistral (mistral-small)
+    └── JSON structuré : {siren, raison_sociale, siret, forme_juridique, adresse, statut}
+
+generate_summary(comparison, nom)
+└── LLM cascade : Groq -> Mistral
+    └── Texte en français : résumé des écarts et recommandations
+
+chat_about_company(question, result, history)
+└── LLM cascade : Groq -> Mistral
+    └── Réponse contextuelle basée sur les résultats d'audit
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+CORE — 5. FLUX DE DONNEES DETAILLE

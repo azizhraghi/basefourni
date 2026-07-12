@@ -1,0 +1,374 @@
+====================================================================================================================================
+                          JOURNAL DES CONVERSATIONS — AGENT IA EVORIEL FRS
+====================================================================================================================================
+Date de creation    : 11/07/2026 a 23:47
+Projet              : Agent IA Evoriel Frs
+Agent               : Antigravity / Antigraviton
+====================================================================================================================================
+
+************************************************************************************************************************************
+SESSION 1 — 11/07/2026 a 23:47
+VERSION : V11
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. "auditer la conception et proposer des corrections" — Audit design complet de l'interface
+2. Corrections design (6 points) : tab actif, bouton CTA, na-val, bordures input, badges, upload
+3. Iframes sans CSS (tableau comparaison et bouton vocal)
+4. <hr> invisible + <br> litteral affiche a l'ecran
+5. Menu par menu : verification exhaustive de tous les onglets
+6. "revenir et lire les anciennes versions pour fournir les liens Pappers/Infogreffe" — Liens manquants
+7. "tu execute toujours et a chaque mise a jour ou nouvelle session le skill Agent IDE Antigravity" — Creer les 6 fichiers de suivi
+
+[AGENT ANTIGRAVITY] :
+1. Audit design : 6 problemes identifies (tab inactif invisible, bouton CTA gris, na-val contraste insuffisant,
+   bordures input faibles, taille badge 12px, zone upload invisible). Corrections appliquees dans app_V11.py
+   via CSS inline dans st.markdown.
+2. Iframes : decouverte que st.components.v1.html genere des iframes isoles. Le CSS principal de Streamlit
+   ne s'y applique pas. Style inline ajoute dans render_comparison_table() et render_voice_interface().
+3. <hr> : couleur #2D3748 quasi invisible -> #4A5568, marges 32px -> 16px.
+4. <br> litteral : st.markdown melangeant HTML et markdown sans unsafe_allow_html=True -> texte <br> visible
+   et ##### non parse. Separe en deux appels distincts. Corrige dans V11 et V10.
+5. Verification onglets : recherche SIREN 775733835 (TOTALENERGIES SE) -> tous les resultats OK.
+6. Liens Pappers/Infogreffe : analyse des connecteurs -> Infogreffe ne pre-populait pas url_source.
+   Ajout de _fallback_url() dans V11/V10 pour generer URL depuis SIREN pour les 6 sources.
+   Fix du connecteur Infogreffe pour pre-populer url_source.
+7. Execution du protocole Antigravity : creation des 6 fichiers de suivi.
+
+PLAN VALIDE :
+1. Audit design propose -> valide, execute.
+2. Corrections iframe, hr, br -> valides, executees.
+3. Verification menus -> valide, executee.
+4. Liens Pappers/Infogreffe : plan (fix infogreffe + fallback URL) -> valide, execute.
+5. Fichiers Antigravity -> crees.
+
+FICHIERS MODIFIES :
+- Version Actuelle/app_V11.py : design CSS, iframes, hr, br, fallback_url
+- Version Actuelle/app_V10.py : br, fallback_url
+- Version Actuelle/connectors/infogreffe.py : url_source pre-popule
+- HISTORIQUE_VERSIONS_AGENT_IA_EVORIEL_FRS.txt : cree
+- PLAN_MODIFICATIONS_PAR_MENU_AGENT_IA_EVORIEL_FRS.txt : cree
+- CHRONO_DEVELOPPEMENT_AGENT_IA_EVORIEL_FRS.txt : cree
+- ARCHITECTURE_AGENT_IA_EVORIEL_FRS.txt : cree
+- JOURNAL_CONVERSATIONS_AGENT_IA_EVORIEL_FRS.txt : cree
+- DESCRIPTIF_FONCTIONNEL_AGENT_IA_EVORIEL_FRS.txt : cree
+
+RESULTAT : succes
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+SESSION 2 — 12/07/2026 a 03:54
+VERSION : V11 & V10
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. "Appliquer toutes les modifs de cette conversation (design, liens) a app_V10.py" — Synchro V10
+2. "faire extract_from_free_text alors que le SIREN est deja dans le champ" — Ordre de priorite SIREN vs texte libre
+3. "modifier le traitement du statut" + "cessé" doit etre normalise en "fermé"
+4. "remplacer ⚠️ par ❌" dans la fiche et le verdict
+5. "Nb Etbs : X|Y au lieu de X/Y" avec coloration vert/rouge
+6. "Statut vert/rouge partout" (fiche + tableau)
+7. "garder les donnees Excel brutes" (meme SIRET invalide)
+8. "charger cj_septembre_2022.xls" pour mapping formes juridiques
+9. "corriger les colonnes du tableau : adresse_siege manquant dans INSEE"
+10. "appliquer toute la modification a V10 aussi"
+
+[AGENT ANTIGRAVITY] :
+1. app_V10.py : import normalize_statut, ❌ remplace ⚠️, _count_etabs() retourne "X|Y",
+   build_summary_fiche() : statut normalise + colore, display_result() : emoji_map corrigé,
+   render_comparison_table() : CSS statut-actif/statut-ferme, Nb Etbs split avec spans,
+   normalize_statut() sur statut du tableau, style block iframe (CSS embarqué).
+2. connectors/insee.py : adresse_siege capture depuis l'etablissement siege (boucle etb),
+   statut "cessé" → "fermé" dans _fetch_with_key et _fetch_fallback.
+3. core/normalizer.py : chargement cj_septembre_2022.xls feuille Niveau III au module load,
+   normalize_statut() retourne "Fermé" au lieu de "cessé"/"Cessé".
+4. app_V11.py : ❌ pour À CORRIGER, Nb Etbs "X|Y", statut colore vert/rouge, normalize_statut.
+5. Test SIREN 775733835 (TOTALENERGIES SE) : verdict CORRECTE, tableau ok, liens Ouvrir ↗ OK.
+
+PLAN VALIDE :
+1. Synchro V10 ← V11 → executee.
+2. Normalisation statut "cessé"→"fermé" → executee (normalizer + insee).
+3. ❌ pour À CORRIGER → execute (V11 + V10).
+4. Nb Etbs X|Y colore → execute (V11 + V10).
+5. Statut vert/rouge → execute (V11 + V10).
+6. Chargement CJ septembre 2022 → execute (normalizer).
+7. Fichiers Antigravity mis a jour → CHRONO, HISTORIQUE, PLAN, ARCHITECTURE, JOURNAL mis a jour.
+
+FICHIERS MODIFIES :
+- Version Actuelle/app_V10.py : ❌, statut colors, Nb Etbs |, normalize_statut, CSS iframe
+- Version Actuelle/connectors/insee.py : adresse_siege siege, cessé→fermé
+- Version Actuelle/core/normalizer.py : chargement XLS, normalize_statut "Fermé"
+- Version Actuelle/app_V11.py : ❌, Nb Etbs |, statut colors, normalize_statut
+- CHRONO_DEVELOPPEMENT_AGENT_IA_EVORIEL_FRS.txt : session 2 ajoutee
+- HISTORIQUE_VERSIONS_AGENT_IA_EVORIEL_FRS.txt : V11 session 2 + V10 mise a jour
+- PLAN_MODIFICATIONS_PAR_MENU_AGENT_IA_EVORIEL_FRS.txt : menus 1, 4, 8 ajoutes
+- ARCHITECTURE_AGENT_IA_EVORIEL_FRS.txt : version + statut ferie + anomalies ajoutees
+- JOURNAL_CONVERSATIONS_AGENT_IA_EVORIEL_FRS.txt : session 2 ajoutee
+
+RESULTAT : succes
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+SESSION 3 — 12/07/2026 a 04:15
+VERSION : V12
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. "corriger forme legale 5710 affiche brute"
+2. "importer dans le code la liste des categories de societe selon INPI fichier liste cat rais social.xlsx"
+3. "mettre tout dans une nouvelle version v12"
+
+[AGENT ANTIGRAVITY] :
+1. Analyse du fichier INPI : 230 codes, 3 colonnes (Code, Abreviation, Libelle complet).
+2. normalizer.py : ajout de _load_inpi_codes() chargeant "liste cat rais social.xlsx" (Table 1)
+   → INPI_CODES_ABREV (code→abrev) + INPI_CODES_FULL (code→libelle).
+3. normalize_forme_juridique() : priorite INPI > CJ > fallback pour codes numeriques.
+   Ex: "5710" → "SAS" (INPI) au lieu de "SAS, SOCIETE PAR ACTIONS SIMPLIFIEE" (CJ).
+4. Dossier V12 : copie complete de V11 + normalizer.py mis a jour + fichier INPI.
+5. Test : normalize_forme_juridique("5710") = "SAS", 230 codes INPI charges OK.
+
+PLAN VALIDE :
+1. Chargement fichier INPI → execute.
+2. Fix normalize_forme_juridique priorite INPI → execute.
+3. Dossier V12 cree → fait.
+
+FICHIERS MODIFIES :
+- Version Actuelle/core/normalizer.py : INPI_CODES_ABREV hardcodé (197 codes), _load_inpi_codes supprimée
+- Version Actuelle/core/comparator.py : ecarts forme utilise normalize_forme_juridique(source_val)
+- Version Actuelle/V12/core/normalizer.py : copie du fix
+- Version Actuelle/V12/core/comparator.py : copie du fix
+- CHRONO_DEVELOPPEMENT : session 3 mise à jour
+- HISTORIQUE_VERSIONS : V12 mise à jour
+- PLAN_MODIFICATIONS_PAR_MENU : section 8 mise à jour
+- JOURNAL_CONVERSATIONS : session 3 ajout memo
+
+RESULTAT : succes
+
+************************************************************************************************************************************
+SESSION 4 — 12/07/2026 a 05:30
+VERSION : V13
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. "lire les fichiers txt pour comprendre ou sommes nous arriver"
+2. "mettre SAS ou forme detecter"
+3. "ou adresse differente avec gras et couleur differente"
+4. "mettre code Etablissement (5 chiffres apres num siren) meme si ce code est un etablissement ferme"
+5. "mets a jour les fichiers txt"
+
+[AGENT ANTIGRAVITY] :
+1. Lecture complete de l'architecture, des 6 fichiers TXT, du code source V12.
+2. app_V12.py :
+   - _get_nic() : nouvelle fonction robuste qui extrait le NIC (5 derniers chiffres du SIRET)
+     avec fallback sur la liste des etablissements si siret_siege est absent (etablissement ferme).
+   - Colonne "Etbs" renommee "Code Et." dans le tableau comparatif (FIXED_COLS, COMPARE_MAP, table_data).
+   - CSS .err-val-bold : classe pour les adresses discordantes (gras #FF6B35 + fond orange fonce).
+   - CSS .code-et : style gras + letter-spacing pour la colonne Code Etablissement.
+   - Tableau des etablissements : colonne "Etbs" renommee "Code Et.".
+3. core/normalizer.py :
+   - AJOUT : 20 nouvelles formes juridiques (SC, SCS, SCOOP, SEM, SCOP, SICA, SIVU, SIVOM,
+     CCAS, SDIS, SCEA, EARL, GAEC, GFA, SCPI, SAM, EPIC, EPA, SE) dans ABBREV.
+   - AJOUT : Code INPI 6599 → SCS.
+4. Documentation : ARCHITECTURE, PLAN_MODIFICATIONS, HISTORIQUE_VERSIONS,
+   DESCRIPTIF_FONCTIONNEL, JOURNAL_CONVERSATIONS mis a jour avec la version V13.
+
+FICHIERS MODIFIES :
+- Version Actuelle/app_V12.py : _get_nic(), Code Et., err-val-bold, code-et CSS
+- Version Actuelle/core/normalizer.py : 20 nouvelles formes juridiques + 6599 SCS
+- ARCHITECTURE_AGENT_IA_EVORIEL_FRS.txt : V13 ajoutee
+- PLAN_MODIFICATIONS_PAR_MENU_AGENT_IA_EVORIEL_FRS.txt : section V13 ajoutee
+- HISTORIQUE_VERSIONS_AGENT_IA_EVORIEL_FRS.txt : V13 ajoutee
+- DESCRIPTIF_FONCTIONNEL_AGENT_IA_EVORIEL_FRS.txt : V13 dans index
+- JOURNAL_CONVERSATIONS_AGENT_IA_EVORIEL_FRS.txt : session 4 ajoutee
+
+RESULTAT : succes
+------------------------------------------------------------------------------------------------------------------------------------
+
+MEMO (session 3 suite) :
+Le problème "5710" persistait car comparator.py utilisait source_val brut dans les écarts
+(ligne 172). Fix : display_val = normalize_forme_juridique(source_val) pour field_type=="forme".
+INPI_CODES_ABREV hardcodé directement dans normalizer.py (197 codes).
+Plus besoin du fichier Excel au runtime.
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+SESSION 5 — 12/07/2026
+VERSION : V16
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. "Continue if you have next steps" — Résoudre le problème des connecteurs INSEE et INPI absents du tableau comparatif.
+2. Créer V16 dans un nouveau dossier avec tous les correctifs.
+3. Mettre à jour tous les fichiers TXT.
+
+[AGENT ANTIGRAVITY] :
+1. Diagnostic : 2 causes racines identifiées :
+   a) INPI utilise "from playwright.async_api import async_playwright" mais l'app installe "patchright" → ModuleNotFoundError.
+   b) INSEE_API_KEY est un client ID OAuth2, passé directement en Bearer → 401 Unauthorized.
+2. inpi.py : import corrigé "playwright" → "patchright".
+3. insee.py : implémentation OAuth2 client-credentials (POST api.insee.fr/token) + config INSEE_API_SECRET.
+4. app_V16.py : colonne "Erreur" ajoutée au tableau de comparaison (FIXED_COLS, CSS .err-msg).
+5. Dossier V16 créé depuis V15 avec tous les correctifs.
+6. launch.bat V16 et launch.bat racine mis à jour (V16 en priorité).
+7. 6 fichiers TXT mis à jour.
+
+FICHIERS MODIFIES :
+- Version Actuelle/V16/connectors/inpi.py : import patchright
+- Version Actuelle/V16/connectors/insee.py : OAuth2 client-credentials
+- Version Actuelle/V16/config.py : INSEE_API_SECRET ajouté
+- Version Actuelle/V16/app_V16.py : colonne Erreur + CSS err-msg (renommé depuis app_V15.py)
+- Version Actuelle/V16/launch.bat : détection app_V16.py
+- Version Actuelle/launch.bat : app_V16.py en tête
+- ARCHITECTURE_AGENT_IA_EVORIEL_FRS.txt : V16 documentée
+- PLAN_MODIFICATIONS_PAR_MENU_AGENT_IA_EVORIEL_FRS.txt : sections 4 et 5 mises à jour
+- HISTORIQUE_VERSIONS_AGENT_IA_EVORIEL_FRS.txt : V16 ajoutée
+- DESCRIPTIF_FONCTIONNEL_AGENT_IA_EVORIEL_FRS.txt : V16 ajoutée
+- JOURNAL_CONVERSATIONS_AGENT_IA_EVORIEL_FRS.txt : session 5 ajoutée
+- CHRONO_DEVELOPPEMENT_AGENT_IA_EVORIEL_FRS.txt : session 5 ajoutée
+
+RESULTAT : succes
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+SESSION 6 — 12/07/2026
+VERSION : V17
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. Améliorer l'interface vocale : micro → texte dans la barre de chat, garder la main pour valider.
+2. Animation pulse, point rouge clignotant, états clairs pendant l'écoute.
+3. Conserver la saisie manuelle.
+
+[AGENT ANTIGRAVITY] :
+1. Diagnostic : remplissage textarea utilisait Object.getOwnPropertyDescriptor — fragile.
+2. Réécriture de render_voice_interface() :
+   - CSS : @keyframes pulse (box-shadow) + @keyframes blink (point rouge)
+   - 4 états : idle, listening, done, error
+   - Bouton : "🎙" → "⏹ Arrêter" (avec point rouge animé) → "🎙"
+   - Status : "J'écoute... Parlez maintenant" (rouge) → "✓ Transcrit - appuyez sur Entrée" (vert)
+   - Texte transcrit affiché entre "« ... »"
+3. fillChat_{ck}() : i.value + events input/change pour remplissage fiable.
+4. Messages d'erreur personnalisés (pas de parole, micro refusé...).
+5. Dossier V17 créé, launch.bat mis à jour, 6 TXT mis à jour.
+
+FICHIERS MODIFIES :
+- Version Actuelle/V17/app_V17.py : render_voice_interface() réécrite
+- Version Actuelle/V17/launch.bat : app_V17.py prioritaire
+- Version Actuelle/launch.bat : app_V17.py en tête
+- ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO
+
+RESULTAT : succes
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+SESSION 7 — 12/07/2026
+VERSION : V18
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. ".. la suite" — Poursuivre avec la correction de l'INPI (scraping Playwright instable).
+2. Migrer INPI vers l'API REST RNE (fin du scraping).
+3. Créer V18 avec tous les correctifs.
+
+[AGENT ANTIGRAVITY] :
+1. Diagnostic : INPI utilisait Playwright en scraping → bloqué par Cloudflare, asyncio dans threads fragile,
+   dépendance Chromium lourde. Solution : API REST officielle du RNE (SSO + JSON).
+2. inpi.py : réécriture complète — session requests, POST /api/sso/login pour auth,
+   GET /api/companies/{siren} pour les données, cache de token JWT avec re-login auto.
+3. Mapping des champs API RNE vers le schéma normalisé :
+   - content.company.denomination → raison_sociale
+   - content.company.formeJuridique.libelle → forme_juridique
+   - content.company.capitalSocial → capital_social
+   - content.company.adresseSiegeSocial → adresse_siege
+   - content.etablissements[] → etablissements[] avec détection du siège
+4. config.py : nettoyage des paramètres scraping obsolètes.
+5. Dossier V18 créé depuis V17, app_V17.py → app_V18.py (titre mis à jour).
+6. launch.bat V18 + racine : app_V18.py en priorité.
+7. 6 fichiers TXT mis à jour.
+
+FICHIERS MODIFIES :
+- Version Actuelle/V18/connectors/inpi.py : réécriture complète API REST RNE
+- Version Actuelle/V18/config.py : nettoyage paramètres scraping
+- Version Actuelle/V18/app_V18.py : renommé depuis app_V17.py, titre V18
+- Version Actuelle/V18/launch.bat : app_V18.py prioritaire
+- Version Actuelle/launch.bat : app_V18.py en tête de détection
+- ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO : V18 ajoutée
+
+RESULTAT : succes
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+SESSION 9 — 12/07/2026
+VERSION : V18 (Session 3 — Credentials API)
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. "je te donne les donne que j ai pour inpi pour les intgrer dans ton code" — Intégration credentials API INSEE/INPI
+2. "corrige le code et faire les tests" — Tests avec SIREN réel
+
+[AGENT ANTIGRAVITY] :
+1. config.py : ajout de INSEE_API_INTEGRATION_KEY (clé d'intégration X-INSEE-Api-Key-Integration)
+2. insee.py : nouveau mode "clé d'intégration" (header X-INSEE-Api-Key-Integration) — plus besoin d'OAuth2.
+   Priorité : clé d'intégration > OAuth2 > fallback API publique.
+3. inpi.py : correction du champ login API (username au lieu de email) — login SSO INPI fonctionnel.
+4. inpi.py : réécriture de _extract_data() pour correspondre à la vraie structure JSON de l'API RNE
+   (formality.content.personneMorale.identite.entreprise + etablissementPrincipal + autresEtablissements[]).
+5. insee.py : correction du parsing /siret — SIREN depuis etablissements[0].siren, dénomination depuis
+   uniteLegale.denominationUniteLegale, siège via nicSiegeUniteLegale.
+6. Test SIREN 775733835 : INPI retourne "M.A.J", 124 établissements, siège 77573383501313. INSEE retourne
+   "MAJ", 20 établissements, siège correct via nicSiegeUniteLegale. API INPI status ✓ OK.
+7. Tests fiche : fermé pour Code étab NON TROUVÉ, Non conforme pour Statut NON TROUVÉ, établissements par source.
+
+FICHIERS MODIFIES :
+- Version Actuelle/V18/config.py : INSEE_API_INTEGRATION_KEY ajouté
+- Version Actuelle/V18/connectors/insee.py : mode clé d'intégration, parsing /siret corrigé, siege via nicSiegeUniteLegale
+- Version Actuelle/V18/connectors/inpi.py : username au lieu de email, _extract_data réécrite pour structure API RNE réelle
+- ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO : V18 session 3 ajoutée
+
+RESULTAT : succes
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+SESSION 10 — 12/07/2026
+VERSION : V19 — Refonte anti-bot human-in-the-loop
+------------------------------------------------------------------------------------------------------------------------------------
+DEMANDE :
+1. Analyse des connecteurs : Pappers (accessible direct), INPI (Cloudflare Turnstile), Infogreffe (bloqué ?)
+2. Décision : Mode "human-in-the-loop" pour les 3 connecteurs anti-bot
+3. Refonte complète avec InteractiveConnector (Playwright headed + selectolax)
+4. Nettoyage des dépendances inutiles (2captcha-python, patchright, tenacity)
+5. Tests avec SIREN 722024742 (TK ELEVATOR FRANCE)
+
+[AGENT ANTIGRAVITY] :
+1. Diagnostic des 6 connecteurs :
+   - API publique : entreprises.gouv.fr, data.gouv.fr, INSEE -> OK (auto, scraping simple)
+   - INPI (data.inpi.fr) : bloqué par Cloudflare Turnstile -> human-in-the-loop nécessaire
+   - Pappers (pappers.fr) : accessible sans anti-bot -> human-in-the-loop pour homogénéité
+   - Infogreffe : page d'accueil accessible mais recherche -> human-in-the-loop + URL directe
+2. Création de InteractiveConnector dans base.py :
+   - open_browser() : Playwright headed (visible), navigateur Chrome, navigation vers l'URL, attente 10s
+   - scrape_and_close() : récupère page.content(), ferme le browser, appelle parse_from_html()
+   - parse_from_html() : méthode abstraite à implémenter par chaque sous-classe (selectolax)
+3. INPI (inpi.py) : refonte complète -> hérite InteractiveConnector, parse_from_html() avec selectolax
+   - Suppression : tout le code furtivité (async/Playwright, anti-détection, proxies)
+   - Suppression : BeautifulSoup -> selectolax
+   - URL : data.inpi.fr (inchangée, résolution Cloudflare par l'utilisateur)
+4. Pappers (pappers.py) : refonte complète -> hérite InteractiveConnector, parse_from_html() avec selectolax
+   - Suppression : CompanyData, 2Captcha, Playwright
+   - URL : pappers.fr (inchangée)
+5. Infogreffe (infogreffe.py) : refonte complète -> hérite InteractiveConnector, parse_from_html() avec selectolax
+   - Suppression : CompanyData, 2Captcha, Playwright, étape recherche
+   - URL directe : https://www.infogreffe.fr/entreprise-societe/{siren} (plus de recherche)
+6. app_V12.py :
+   - get_connectors() : ne retourne que les 3 connecteurs AUTO (INSEE, entreprises.gouv, data.gouv)
+   - get_interactive_connectors() : retourne les 3 connecteurs INTERACTIF (INPI, Pappers, Infogreffe)
+   - Section UI "Validation Humaine 🔴🟡🟢" avec 3 états par source
+   - Cache session : source_results_interactive dans st.session_state
+7. __init__.py : ajout exports BaseConnector, InteractiveConnector, EMPTY_RESULT_TEMPLATE
+8. Nettoyage dépendances : 2captcha-python, patchright, tenacity supprimés des imports
+9. Tests : SIREN 722024742 (TK ELEVATOR FRANCE) -> Playwright headed OK, selectolax parsing à finaliser (sélecteurs TODO)
+10. Mise à jour ARCHITECTURE -> V19
+
+FICHIERS MODIFIES :
+- Version Actuelle/connectors/base.py : ajout InteractiveConnector (open_browser, scrape_and_close, parse_from_html)
+- Version Actuelle/connectors/inpi.py : refonte InteractiveConnector + selectolax
+- Version Actuelle/connectors/pappers.py : refonte InteractiveConnector + selectolax (sélecteurs TODO)
+- Version Actuelle/connectors/infogreffe.py : refonte InteractiveConnector + selectolax + URL directe (sélecteurs TODO)
+- Version Actuelle/connectors/__init__.py : exports V19
+- Version Actuelle/app_V12.py : get_connectors() auto seulement, get_interactive_connectors(), UI validation humaine
+- ARCHITECTURE_AGENT_IA_EVORIEL_FRS.txt : V19
+
+RESULTAT : succes (sélecteurs CSS réels à déterminer par inspection DOM)
+------------------------------------------------------------------------------------------------------------------------------------

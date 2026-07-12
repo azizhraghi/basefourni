@@ -1,0 +1,158 @@
+{
+  "_network": {
+    "Pappers (fiche SIREN)": "OK",
+    "Infogreffe (fiche SIREN)": "OK",
+    "API data.gouv.fr": "OK",
+    "API INSEE Sirene": "HTTP_401",
+    "Pappers recherche": "BLOCKED_403"
+  },
+  "data_gouv_raison_sociale": {
+    "raison_sociale": "MAJ",
+    "siren": "775733835",
+    "siret_siege": "77573383501313",
+    "forme_juridique": "5599",
+    "adresse_siege": "31 CHEMIN LATERAL AU CHEMIN DE FER 93500 PANTIN",
+    "statut": "actif",
+    "date_creation": "1956-01-01",
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": "77.29Z",
+    "etablissements": [
+      {
+        "siret": "77573383500331",
+        "adresse": "102 AVENUE GEORGES CLEMENCEAU 94360 BRY-SUR-MARNE",
+        "est_siege": false,
+        "statut": "cessé",
+        "date_fermeture": "2020-10-31",
+        "enseigne": null
+      }
+    ],
+    "source": "data.gouv.fr",
+    "url_source": "https://annuaire-entreprises.data.gouv.fr/entreprise/775733835",
+    "date_extraction": "2026-07-11T08:05:37.009023",
+    "erreur": null
+  },
+  "data_gouv_siren": {
+    "raison_sociale": "LELIEVRE",
+    "siren": "403296593",
+    "siret_siege": "40329659300037",
+    "forme_juridique": "5710",
+    "adresse_siege": "92 A 96 92 AVENUE GEORGES CLEMENCEAU 94360 BRY-SUR-MARNE",
+    "statut": "actif",
+    "date_creation": "1996-01-01",
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": "81.30Z",
+    "etablissements": [],
+    "source": "data.gouv.fr",
+    "url_source": "https://annuaire-entreprises.data.gouv.fr/entreprise/403296593",
+    "date_extraction": "2026-07-11T08:05:37.180683",
+    "erreur": null
+  },
+  "pappers_elis": {
+    "raison_sociale": null,
+    "siren": null,
+    "siret_siege": null,
+    "forme_juridique": null,
+    "adresse_siege": null,
+    "statut": null,
+    "date_creation": null,
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": null,
+    "etablissements": [],
+    "source": "Pappers",
+    "url_source": "https://www.pappers.fr/entreprise/775733835",
+    "date_extraction": "2026-07-11T08:05:49.643504",
+    "erreur": "Entreprise non trouvée sur Pappers"
+  },
+  "pappers_siren": {
+    "raison_sociale": null,
+    "siren": null,
+    "siret_siege": null,
+    "forme_juridique": null,
+    "adresse_siege": null,
+    "statut": null,
+    "date_creation": null,
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": null,
+    "etablissements": [],
+    "source": "Pappers",
+    "url_source": "https://www.pappers.fr/entreprise/403296593",
+    "date_extraction": "2026-07-11T08:06:01.154898",
+    "erreur": "Entreprise non trouvée sur Pappers"
+  },
+  "infogreffe_elis": {
+    "raison_sociale": "M.A.J.",
+    "siren": "775733835",
+    "siret_siege": "77573383501313",
+    "forme_juridique": "Société anonyme",
+    "adresse_siege": "NOM COMMERCIAL :BLANCHISSERIES DE PANTINFORME JURIDIQUE :SOCIÉTÉ ANONYMEENSEIGNE :ELIS PANTINSIÈGE SOCIAL :31 CHEMIN LATÉRAL AU CHEMIN DE FER, 93500 PANTINSIRET :775 733 835 01313",
+    "statut": "actif",
+    "date_creation": "20/03/1956",
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": "7729Z",
+    "etablissements": [
+      {
+        "siret": "77573383501313",
+        "adresse": "NOM COMMERCIAL :BLANCHISSERIES DE PANTINFORME JURIDIQUE :SOCIÉTÉ ANONYMEENSEIGNE :ELIS PANTINSIÈGE SOCIAL :31 CHEMIN LATÉRAL AU CHEMIN DE FER, 93500 PANTINSIRET :775 733 835 01313",
+        "est_siege": true,
+        "type": "Principal",
+        "statut": "actif",
+        "date_fermeture": null,
+        "enseigne": null
+      },
+      {
+        "siret": "77573383501057",
+        "adresse": "NOM COMMERCIAL :BLANCHISSERIES DE PANTINFORME JURIDIQUE :SOCIÉTÉ ANONYMEENSEIGNE :ELIS PANTINSIÈGE SOCIAL :31 CHEMIN LATÉRAL AU CHEMIN DE FER, 93500 PANTINSIRET :775 733 835 01313",
+        "est_siege": false,
+        "type": "Secondaire",
+        "statut": "actif",
+        "date_fermeture": null,
+        "enseigne": null
+      },
+      {
+        "siret": "77573383500661",
+        "adresse": "NOM COMMERCIAL :BLANCHISSERIES DE PANTINFORME JURIDIQUE :SOCIÉTÉ ANONYMEENSEIGNE :ELIS PANTINSIÈGE SOCIAL :31 CHEMIN LATÉRAL AU CHEMIN DE FER, 93500 PANTINSIRET :775 733 835 01313",
+        "est_siege": false,
+        "type": "Secondaire",
+        "statut": "actif",
+        "date_fermeture": null,
+        "enseigne": null
+      }
+    ],
+    "source": "Infogreffe",
+    "url_source": "https://www.infogreffe.fr/entreprise/775733835",
+    "date_extraction": "2026-07-11T08:06:20.950485",
+    "erreur": "Extraction HTML enrichie (post-scroll)"
+  },
+  "infogreffe_siren": {
+    "raison_sociale": "LELIEVRE",
+    "siren": "403296593",
+    "siret_siege": "40329659300037",
+    "forme_juridique": "Société par actions simplifiée",
+    "adresse_siege": "INFORMATIONS ENTREPRISENOM COMMERCIAL :LELIEVREFORME JURIDIQUE :SOCIÉTÉ PAR ACTIONS SIMPLIFIÉESIÈGE SOCIAL :92 AVENUE GEORGES CLÉMENCEAU, 94360 BRY-SUR-MARNESIRET :403 296 593 00037",
+    "statut": "actif",
+    "date_creation": "29/12/1995",
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": "8130Z",
+    "etablissements": [
+      {
+        "siret": "40329659300037",
+        "adresse": "INFORMATIONS ENTREPRISENOM COMMERCIAL :LELIEVREFORME JURIDIQUE :SOCIÉTÉ PAR ACTIONS SIMPLIFIÉESIÈGE SOCIAL :92 AVENUE GEORGES CLÉMENCEAU, 94360 BRY-SUR-MARNESIRET :403 296 593 00037",
+        "est_siege": true,
+        "type": "Principal",
+        "statut": "actif",
+        "date_fermeture": null,
+        "enseigne": null
+      }
+    ],
+    "source": "Infogreffe",
+    "url_source": "https://www.infogreffe.fr/entreprise/403296593",
+    "date_extraction": "2026-07-11T08:06:38.220911",
+    "erreur": "Extraction HTML enrichie (post-scroll)"
+  }
+}

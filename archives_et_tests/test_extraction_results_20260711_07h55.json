@@ -1,0 +1,140 @@
+{
+  "_network": {
+    "Pappers (fiche SIREN)": "OK",
+    "Infogreffe (fiche SIREN)": "OK",
+    "API data.gouv.fr": "OK",
+    "API INSEE Sirene": "HTTP_401",
+    "Pappers recherche": "OK"
+  },
+  "data_gouv_raison_sociale": {
+    "raison_sociale": "MAJ",
+    "siren": "775733835",
+    "siret_siege": "77573383501313",
+    "forme_juridique": "5599",
+    "adresse_siege": "31 CHEMIN LATERAL AU CHEMIN DE FER 93500 PANTIN",
+    "statut": "actif",
+    "date_creation": "1956-01-01",
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": "77.29Z",
+    "etablissements": [
+      {
+        "siret": "77573383500331",
+        "adresse": "102 AVENUE GEORGES CLEMENCEAU 94360 BRY-SUR-MARNE",
+        "est_siege": false,
+        "statut": "cessé",
+        "date_fermeture": "2020-10-31",
+        "enseigne": null
+      }
+    ],
+    "source": "data.gouv.fr",
+    "url_source": "https://annuaire-entreprises.data.gouv.fr/entreprise/775733835",
+    "date_extraction": "2026-07-11T07:54:40.894651",
+    "erreur": null
+  },
+  "data_gouv_siren": {
+    "raison_sociale": "LELIEVRE",
+    "siren": "403296593",
+    "siret_siege": "40329659300037",
+    "forme_juridique": "5710",
+    "adresse_siege": "92 A 96 92 AVENUE GEORGES CLEMENCEAU 94360 BRY-SUR-MARNE",
+    "statut": "actif",
+    "date_creation": "1996-01-01",
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": "81.30Z",
+    "etablissements": [],
+    "source": "data.gouv.fr",
+    "url_source": "https://annuaire-entreprises.data.gouv.fr/entreprise/403296593",
+    "date_extraction": "2026-07-11T07:54:41.073988",
+    "erreur": null
+  },
+  "pappers_elis": {
+    "raison_sociale": null,
+    "siren": null,
+    "siret_siege": null,
+    "forme_juridique": null,
+    "adresse_siege": null,
+    "statut": null,
+    "date_creation": null,
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": null,
+    "etablissements": [],
+    "source": "Pappers",
+    "url_source": "https://www.pappers.fr/entreprise/775733835",
+    "date_extraction": "2026-07-11T07:54:55.176293",
+    "erreur": "CAPTCHA détecté — vérification manuelle requise"
+  },
+  "pappers_siren": {
+    "raison_sociale": null,
+    "siren": null,
+    "siret_siege": null,
+    "forme_juridique": null,
+    "adresse_siege": null,
+    "statut": null,
+    "date_creation": null,
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": null,
+    "etablissements": [],
+    "source": "Pappers",
+    "url_source": "https://www.pappers.fr/entreprise/403296593",
+    "date_extraction": "2026-07-11T07:55:07.728686",
+    "erreur": "CAPTCHA détecté — vérification manuelle requise"
+  },
+  "infogreffe_elis": {
+    "raison_sociale": "M.A.J.",
+    "siren": "775733835",
+    "siret_siege": null,
+    "forme_juridique": "SA",
+    "adresse_siege": "Pantin",
+    "statut": null,
+    "date_creation": null,
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": "7729Z",
+    "etablissements": [
+      {
+        "siret": null,
+        "adresse": "Pantin",
+        "est_siege": true,
+        "type": "Principal",
+        "statut": null,
+        "date_fermeture": null,
+        "enseigne": null
+      }
+    ],
+    "source": "Infogreffe",
+    "url_source": "https://www.infogreffe.fr/entreprise/775733835",
+    "date_extraction": "2026-07-11T07:55:26.800176",
+    "erreur": "Cascade LLM (Groq (1266ms))"
+  },
+  "infogreffe_siren": {
+    "raison_sociale": "LELIEVRE",
+    "siren": "403296593",
+    "siret_siege": null,
+    "forme_juridique": "SAS",
+    "adresse_siege": "Bry-sur-Marne",
+    "statut": null,
+    "date_creation": null,
+    "date_fermeture": null,
+    "capital_social": null,
+    "code_ape": "8130Z",
+    "etablissements": [
+      {
+        "siret": null,
+        "adresse": "Bry-sur-Marne",
+        "est_siege": true,
+        "type": "Principal",
+        "statut": null,
+        "date_fermeture": null,
+        "enseigne": null
+      }
+    ],
+    "source": "Infogreffe",
+    "url_source": "https://www.infogreffe.fr/entreprise/403296593",
+    "date_extraction": "2026-07-11T07:55:44.346888",
+    "erreur": "Cascade LLM (Groq (895ms))"
+  }
+}

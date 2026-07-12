@@ -1,0 +1,140 @@
+====================================================================================================================================
+                    PLAN PAR MENU — MODIFICATIONS AGENT_IA_EVORIEL_FRS (V01 → V11)
+                              Du plus recent au moins recent par theme
+====================================================================================================================================
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+[🔍] 1. RECHERCHE UNITAIRE (TAB 1)
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+V19 — 12/07/2026
+  [+] Section validation humaine 🔴🟡🟢 : Playwright headed, user résout anti-bot, scrape_and_close()
+  [+] get_interactive_connectors() pour INPI/Pappers/Infogreffe
+V11/V10 — 12/07/2026 a 03:54
+  [~] build_summary_fiche : icone ❌ au lieu de ⚠️ pour À CORRIGER
+  [~] build_summary_fiche : Statut normalise (Actif→vert, Ferme→rouge)
+  [~] display_result : emoji_map passe de ⚠️ a ❌ pour À CORRIGER
+  [~] Tableau comparaison : statut colore via .statut-actif (vert) / .statut-ferme (rouge)
+  [~] Tableau comparaison : Nb Etbs = "X|Y" -> split avec spans vert/rouge
+  [+] normalize_statut importe dans V10
+  [✓] Statut tableau normalise via normalize_statut()
+V11 — 11/07/2026 a 23:47
+  [~] Design : Tab actif bordure bleue, bouton CTA blanc, hover #CBD5E0
+  [~] Design : Couleur na-val #A0AEC0 sur cellules sans donnees
+  [✓] Iframe tableau comparaison : CSS embarque (fin du Times New Roman noir/blanc)
+  [✓] <hr> invisible : couleur #4A5568, marges 16px
+  [✓] Texte litteral <br> : separe en deux appels st.markdown
+  [+] Fallback URL : liens Ouvrir -> disponibles meme si source timeout
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+[📁] 2. TRAITEMENT EN LOT (TAB 2)
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+V11 — 11/07/2026 a 23:47
+  [~] Design : Zone upload dashed #4A5568, badge sous-titre 13px
+  [~] CSS : Bordures input #4A5568 + focus ring bleu #63B3ED
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+[💬] 3. ASSISTANT IA (TAB 3)
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+V17 — 12/07/2026
+  [~] render_voice_interface() : réécriture complète — animation pulse, point rouge clignotant, états distincts
+  [+] CSS @keyframes pulse (box-shadow rouge) + @keyframes blink (point rouge)
+  [+] .voice-dot : point rouge animé "J'écoute..."
+  [+] .voice-status-idle/listening/done/error : 4 états visuels clairs
+  [+] .voice-transcript : affichage du texte transcrit entre guillemets
+  [+] fillChat_{ck}() : remplissage fiable du textarea (value + events input/change)
+  [✓] Remplissage textarea : remplacement Object.getOwnPropertyDescriptor → i.value + dispatchEvent
+  [~] Messages erreurs personnalisés : "pas de parole", "micro refusé", "aucune parole détectée"
+V11 — 11/07/2026 a 23:47
+  [✓] Iframe bouton vocal : CSS embarque (voice-btn, hover, pulsation ecoute)
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+[🔌] 4. CONNECTEURS
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+V19 — 12/07/2026
+  [~] inpi.py : refonte complète — InteractiveConnector + selectolax (suppression furtivité/BeautifulSoup)
+  [~] pappers.py : refonte complète — InteractiveConnector + selectolax (suppression 2Captcha/CompanyData)
+  [~] infogreffe.py : refonte complète — InteractiveConnector + selectolax (suppression 2Captcha/CompanyData, simplification URL directe)
+  [+] base.py : classe InteractiveConnector (open_browser, scrape_and_close, parse_from_html)
+  [+] __init__.py : exports BaseConnector, InteractiveConnector, EMPTY_RESULT_TEMPLATE
+  [~] app_V12.py : get_connectors() simplifié (auto uniquement), get_interactive_connectors(), UI validation humaine 🔴🟡🟢
+  [-] Dépendances patchright, 2captcha-python, tenacity supprimées
+V18 — 12/07/2026
+  [~] inpi.py : réécriture complète — API REST RNE (SSO + JSON) au lieu du scraping Playwright
+  [✓] inpi.py : plus de blocage Cloudflare, plus d'erreur asyncio dans threads
+  [✓] inpi.py : plus de dépendance Chromium/Patchright pour INPI
+  [-] config.py : paramètres de scraping supprimés (SCRAPING_DELAY_MIN/MAX, HEADLESS_BROWSER, PRIVATE_BROWSING, SCRAPING_TIMEOUT)
+V18s3 — 12/07/2026
+  [+] config.py : INSEE_API_INTEGRATION_KEY (clé d'intégration X-INSEE-Api-Key-Integration)
+  [~] insee.py : mode clé d'intégration prioritaire (X-INSEE-Api-Key-Integration) > OAuth2 > fallback
+  [~] insee.py : _parse_siret_response() extraite, parsing /siret corrigé (SIREN top-level, siege via nicSiegeUniteLegale)
+  [✓] inpi.py : champ login username (était email) — login SSO INPI fonctionnel
+  [✓] inpi.py : _extract_data() réécrite pour structure API RNE réelle (formality.content.personneMorale)
+  [✓] INPI : 124 établissements, siege 77573383501313, statut actif, code APE 7729Z
+  [✓] INSEE : 20 établissements, siege via nicSiegeUniteLegale, API clé d'intégration active
+V16 — 12/07/2026
+  [✓] inpi.py : import playwright → patchright (ModuleNotFoundError corrigé)
+  [~] insee.py : OAuth2 client-credentials (token endpoint) au lieu de Bearer direct
+  [+] config.py : INSEE_API_SECRET pour le flux OAuth2
+V11/V10 — 12/07/2026 a 03:54
+  [~] insee.py : adresse_siege capture depuis l'etablissement siege
+  [~] insee.py : statut "cesse" → "ferme" dans _fetch_with_key et _fetch_fallback
+V11 — 11/07/2026 a 23:47
+  [~] Infogreffe : url_source pre-popule avec URL de recherche avant tout fetch
+  [+] Fallback URL : _fallback_url() genere URL pour les 6 sources depuis le SIREN
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+[📊] 5. TABLEAU DE COMPARAISON
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+V16 — 12/07/2026
+  [+] Colonne "Erreur" : affiche les messages d'erreur des connecteurs (⚠ + texte)
+  [~] FIXED_COLS : ajout de "Erreur" en derniere colonne
+  [+] CSS .err-msg : style pour les cellules d'erreur (orange, italique, tooltip)
+V11 — 11/07/2026 a 23:47
+  [~] URL utilise desormais s.get("url_source") or _fallback_url(...)
+  [~] CSS iframe : style complet (scrollbar, sticky header, hover, couleurs)
+  [✓] Texte "Copie" au clic sur cellule
+  [+] Indicateur non-couleur : background tint rgba sur ok-val/err-val
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+[📋] 6. FICHE DE SYNTHESE
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+V18 — 12/07/2026
+  [~] build_summary_fiche : espacement largeur colonne (min-width:200px sur .fiche-label)
+  [+] .fiche-value : span englobant valeur + détail pour alignement
+  [~] .fiche-detail : display block (passe en dessous de la valeur)
+  [~] Code établissement NON TROUVÉ → "fermé" au lieu de "non trouvé"
+  [~] Statut NON TROUVÉ → "Non conforme" au lieu de "non trouvé"
+  [+] Ligne "API INPI" : affiche statut (✓ OK ou ⚠ pas de données + message erreur)
+  [+] Ligne "Établissements" : décompte par source (Infogreffe: X|Y, INSEE: X|Y, ...)
+  [+] .fiche-sub : style gris pour les infos additionnelles
+V11 — 11/07/2026 a 23:47
+  [~] Design carte unifie : fond #1A1F2E pour card et fiche-card
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+[🏢] 7. ETABLISSEMENTS
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+V11 — 11/07/2026 a 23:47
+  [✓] Texte litteral <br> : separe en deux appels st.markdown
+
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+[🧰] 8. NORMALISATION / DONNEES
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+V13 — 12/07/2026 a 05:30
+  [~] app_V12.py : colonne "Etbs" renommée "Code Et." dans le tableau comparatif
+  [~] app_V12.py : _get_nic() nouvelle fonction robuste (fallback etablissements si siret_siege absent)
+  [+] app_V12.py : Adresse différente → gras + orange vif #FF6B35 (err-val-bold) au lieu du simple orange
+  [~] app_V12.py : Établissements → colonne renommée "Code Et."
+  [+] normalizer.py : 20 nouvelles formes juridiques (SC, SCS, SCOOP, SEM, SCOP, SICA, SIVU, SIVOM, CCAS, SDIS, SCEA, EARL, GAEC, GFA, SCPI, SAM, EPIC, EPA, SE, SCS)
+  [+] normalizer.py : Code INPI 6599 → SCS ajouté
+V12 — 12/07/2026 a 04:30
+  [+] normalizer.py : INPI_CODES_ABREV hardcodé (197 codes), plus de fichier Excel requis
+  [~] normalize_forme_juridique : priorite INPI > CJ > fallback pour les codes numeriques
+  [~] comparator.py : ecarts forme_juridique affiche "SAS" au lieu du code brut "5710"
+V11/V10 — 12/07/2026 a 03:54
+  [+] normalizer.py : chargement cj_septembre_2022.xls (Niveau III) au module load
+  [~] normalizer.py : normalize_statut() retourne "Fermé" au lieu de "cessé"/"Cessé"
+  [~] insee.py : statut "cessé" → "fermé" dans les deux méthodes de fetch
+════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+LÉGENDE :
+  [+] = Ajouté    [~] = Modifié    [✓] = Corrigé    [-] = Supprimé
+====================================================================================================================================

@@ -1,0 +1,203 @@
+====================================================================================================================================
+                              CHRONO DÉVELOPPEMENT — AGENT IA EVORIEL FRS
+====================================================================================================================================
+TEMPS TOTAL DÉVELOPPEMENT  : 9h 30min
+NOMBRE DE VERSIONS         : 8 (V19, V18, V17, V16, V13, V12, V11, V10 tracées)
+NOMBRE DE SESSIONS         : 11
+PREMIÈRE SESSION           : 11/07/2026
+DERNIÈRE SESSION           : 12/07/2026
+====================================================================================================================================
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 1 — VERSION V11
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 11/07/2026 à 22:00
+Fin         : 11/07/2026 à 23:47
+Durée       : 1h 50min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] Fallback URL : _fallback_url() pour les 6 sources publiques
+  [+] Indicateurs non-couleur : background tint rgba sur ok-val/err-val
+  [~] Design global : tabs, boutons, inputs, hr, upload, badges
+  [~] Infogreffe connector : url_source pre-popule
+  [~] Tableau comparaison : fallback URL pour sources timeout/absentes
+  [✓] Iframes sans CSS : style embarque dans tableau et vocal
+  [✓] Texte litteral <br> : separation en deux appels st.markdown
+-----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 2 — VERSIONS V11 & V10
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026 à 02:00
+Fin         : 12/07/2026 à 03:54
+Durée       : 1h 54min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] Création 6 fichiers Antigravity (HISTORIQUE, PLAN, CHRONO, ARCHITECTURE, JOURNAL, DESCRIPTIF)
+  [+] normalizer.py : chargement cj_septembre_2022.xls (feuille Niveau III) pour mapping formes juridiques
+  [~] connectors/insee.py : adresse_siege capturé depuis l'établissement siège ; statut "cessé" → "fermé"
+  [~] core/normalizer.py : normalize_statut retourne "Fermé" au lieu de "cessé" ; _load_cj_codes() au module load
+  [~] app_V11.py : ❌ remplace ⚠️ pour À CORRIGER ; _count_etabs retourne "X|Y" ; statut vert/rouge dans fiche + tableau ; normalize_statut sur Statut
+  [~] app_V10.py : mêmes changements que V11 (❌, Nb Etbs |, statut colors, normalize_statut, CSS iframe)
+  [✓] Tableau comparaison : CSS .statut-actif/.statut-ferme + Nb Etbs split avec spans colorés
+  [✓] Données Excel brutes conservées (SIRET invalide ok)
+  [✓] Render comparaison V10 : ajout style block iframe
+-----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 3 — VERSION V12
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026 à 04:00
+Fin         : 12/07/2026 à 04:15
+Durée       : 15min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] normalizer.py : chargement fichier INPI "liste cat rais social.xlsx" (230 codes) en priorité sur CJ
+  [~] core/normalizer.py : normalize_forme_juridique utilise INPI_CODES_ABREV avant CJ_CODES
+  [~] normalizer.py : INPI_CODES_ABREV hardcodé (197 codes) plus de chargement Excel
+  [~] comparator.py : ecarts utilise normalize_forme_juridique pour afficher "SAS" au lieu du code brut "5710"
+  [+] Création dossier V12 (copie V11 + normalizer + comparator mis à jour)
+-----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 4 — VERSION V13
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026 à 05:00
+Fin         : 12/07/2026 à 05:30
+Durée       : 30min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] app_V12.py : _get_nic() fonction robuste avec fallback établissements pour NIC
+  [~] app_V12.py : colonne "Etbs" renommée "Code Et." dans tableau comparatif + établissements
+  [+] CSS .err-val-bold : adresses discordantes en gras orange vif #FF6B35
+  [+] CSS .code-et : style gras + letter-spacing pour colonne Code Établissement
+  [+] normalizer.py : 20 nouvelles formes juridiques (SC, SCS, SCOOP, SEM, SCOP, SICA, SIVU, SIVOM, CCAS, SDIS, SCEA, EARL, GAEC, GFA, SCPI, SAM, EPIC, EPA, SE)
+  [+] normalizer.py : Code INPI 6599 → SCS
+  [~] Documentation : 6 fichiers TXT mis à jour (ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO)
+-----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 5 — VERSION V16
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026
+Fin         : 12/07/2026
+Durée       : 46min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] Dossier V16 créé (copie V15)
+  [+] insee.py : OAuth2 client-credentials (token endpoint) + INSEE_API_SECRET config
+  [+] app_V16.py : colonne "Erreur" dans le tableau de comparaison + CSS .err-msg
+  [✓] inpi.py : import playwright → patchright (ModuleNotFoundError corrigé)
+  [~] launch.bat V16 + launch.bat racine : détection V16 prioritaire
+  [~] 6 fichiers TXT mis à jour : ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO
+-----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 6 — VERSION V17
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026
+Fin         : 12/07/2026
+Durée       : 35min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] CSS @keyframes pulse (box-shadow rouge pulsant) + @keyframes blink (point rouge)
+  [+] .voice-dot, .voice-status-idle/listening/done/error, .voice-transcript
+  [+] fillChat_{ck}() : remplissage fiable du textarea (value + events input/change)
+  [~] render_voice_interface() : réécriture complète (4 états, animations, feedback temps réel)
+  [✓] Remplissage textarea : Object.getOwnPropertyDescriptor → i.value + dispatchEvent
+  [~] launch.bat V17 + racine : détection V17 prioritaire
+  [~] 6 fichiers TXT mis à jour : ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO
+-----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 7 — VERSION V18
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026
+Fin         : 12/07/2026
+Durée       : 30min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] Dossier V18 créé (copie V17)
+  [+] inpi.py : réécriture complète — API REST RNE (SSO + JSON) au lieu du scraping Playwright
+  [+] Session requests persistante + cache token JWT avec re-login auto
+  [+] _build_adresse() : adresse normalisée depuis l'API structurée
+  [~] config.py : suppression paramètres scraping obsolètes (SCRAPING_DELAY_MIN/MAX, HEADLESS_BROWSER, PRIVATE_BROWSING)
+  [~] app_V17.py → app_V18.py : titre mis à jour
+  [~] launch.bat V18 + racine : détection V18 prioritaire
+  [✓] INPI : plus de blocage Cloudflare, plus d'erreur asyncio dans threads
+  [✓] INPI : plus de dépendance Chromium/Patchright
+  [-] Tout le code scraping Playwright dans inpi.py (async, BeautifulSoup, anti-détection)
+  [~] 6 fichiers TXT mis à jour : ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO
+-----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 8 — VERSION V18 (Session 2 — Présentation fiche)
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026
+Fin         : 12/07/2026
+Durée       : 30min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [~] build_summary_fiche : espacement largeur colonne (min-width:200px)
+  [+] .fiche-value : span flex 1 pour alignement label/valeur
+  [~] .fiche-detail : display block (en dessous de la valeur)
+  [~] Code établissement NON TROUVÉ → "fermé"
+  [~] Statut NON TROUVÉ → "Non conforme"
+  [+] Ligne "API INPI" : statut connecteur (✓ OK / ⚠ pas de données)
+  [+] Ligne "Établissements" : décompte par source "Source: X | Y"
+  [~] display_result() : passage source_results à build_summary_fiche
+  [~] 6 fichiers TXT mis à jour : ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO
+----------------------------------------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------------------------------------
+SESSION 9 — VERSION V18 (Session 3 — Credentials API)
+----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026
+Fin         : 12/07/2026
+Durée       : 25min
+----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] config.py : INSEE_API_INTEGRATION_KEY (clé d'intégration X-INSEE-Api-Key-Integration)
+  [+] insee.py : mode clé d'intégration (prioritaire sur OAuth2 + fallback)
+  [+] insee.py : _parse_siret_response() extraite, parsing /siret corrigé (SIREN top-level, siege via nicSiegeUniteLegale)
+  [✓] inpi.py : champ login username (était email) — login SSO fonctionnel
+  [✓] inpi.py : _extract_data() réécrite pour structure API RNE réelle (formality.content.personneMorale)
+  [✓] INPI : 124 établissements, siege 77573383501313, statut actif, code APE 7729Z
+  [✓] INSEE : 20 établissements, siege via nicSiegeUniteLegale, API clé d'intégration active
+  [~] 6 fichiers TXT mis à jour : ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO
+----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 10 — VERSION V19 — Refonte anti-bot human-in-the-loop
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026
+Fin         : 12/07/2026
+Durée       : 50min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [+] connectors/base.py : classe InteractiveConnector (open_browser, scrape_and_close, parse_from_html)
+  [+] connectors/__init__.py : exports BaseConnector, InteractiveConnector, EMPTY_RESULT_TEMPLATE
+  [+] app_V12.py : get_interactive_connectors(), section UI validation humaine 🔴🟡🟢, cache session
+  [~] connectors/inpi.py : refonte InteractiveConnector + selectolax (suppression furtivité/BeautifulSoup)
+  [~] connectors/pappers.py : refonte InteractiveConnector + selectolax (suppression 2Captcha/CompanyData)
+  [~] connectors/infogreffe.py : refonte InteractiveConnector + selectolax (suppression 2Captcha/CompanyData, URL directe)
+  [~] app_V12.py : get_connectors() simplifié (auto uniquement)
+  [-] Dépendances patchright, 2captcha-python, tenacity supprimées
+  [~] 5 fichiers TXT mis à jour : PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO (ARCHITECTURE déjà V19)
+----------------------------------------------------------------------------------------------------------------------------------
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION 11 — V18 (Session 4 — Fix launch.bat & timeout)
+-----------------------------------------------------------------------------------------------------------------------------------
+Début       : 12/07/2026
+Fin         : 12/07/2026
+Durée       : 1h 25min
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [~] launch.bat V18 + racine : remplacement timeoute par ping -n (timeoute bugué sur ce poste)
+  [~] launch.bat V18 + racine : redirection logs stdout/stderr séparés au lieu de >nul
+  [~] launch.bat V18 + racine : démarrage via PowerShell Start-Process au lieu de start /B cmd /c
+  [✓] Fins de ligne CRLF réparées (étaient mixtes CRLF+LF, ce qui cassait cmd.exe)
+  [~] 6 fichiers TXT mis à jour : ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO
+====================================================================================================================================-
+

@@ -1,0 +1,110 @@
+"""
+Connecteur entreprises.gouv.fr — Scraping de l'annuaire officiel.
+URL fiche : https://annuaire-entreprises.data.gouv.fr/entreprise/{siren}
+Note : ce portail utilise la même API que data.gouv.fr mais présente
+       quelques champs supplémentaires (dirigeants, actes, bilans).
+"""
+
+import requests
+from datetime import datetime
+from connectors.base import BaseConnector
+
+
+class EntreprisesGouvConnector(BaseConnector):
+    SOURCE_NAME = "entreprises.gouv.fr"
+    # Annuaire entreprises = portail officiel gouvernemental
+    FICHE_BASE = "https://annuaire-entreprises.data.gouv.fr/entreprise"
+    API_BASE   = "https://recherche-entreprises.api.gouv.fr"
+    TIMEOUT    = 12
+
+    def fetch_company(self, siren: str, raison_sociale: str = None) -> dict:
+        siren = self._format_siren(siren)
+        query = siren if siren else raison_sociale
+        if not query:
+            return self.empty_result(erreur="SIREN et raison sociale absents")
+
+        fiche_url = f"{self.FICHE_BASE}/{siren}" if siren else None
+
+        try:
+            # Utilise la même API sous-jacente que data.gouv.fr
+            # mais retourne l'URL de l'annuaire officiel
+            resp = requests.get(
+                f"{self.API_BASE}/search",
+                params={"q": query, "mtd": "false", "per_page": 1},
+                timeout=self.TIMEOUT,
+                headers={"User-Agent": "AuditAgent/1.0 (audit interne)"}
+            )
+            resp.raise_for_status()
+            data = resp.json()
+
+            results = data.get("results", [])
+            if not results:
+                return self.empty_result(
+                    url=fiche_url,
+                    erreur="Entreprise non trouvée sur annuaire-entreprises.data.gouv.fr"
+                )
+
+            r = results[0]
+            siege = r.get("siege", {}) or {}
+
+            # Établissements
+            etablissements = []
+            for etab in r.get("matching_etablissements", []) + r.get("autres_etablissements_ouverts", []):
+                statut_etab = "actif" if etab.get("etat_administratif") == "A" else "cessé"
+                etablissements.append({
+                    "siret": etab.get("siret"),
+                    "adresse": self._build_adresse(etab),
+                    "est_siege": etab.get("est_siege", False),
+                    "statut": statut_etab,
+                    "date_fermeture": etab.get("date_fermeture"),
+                    "enseigne": etab.get("enseigne_1") or etab.get("denomination_usuelle"),
+                })
+
+            statut_global = r.get("etat_administratif")
+            statut = "actif" if statut_global == "A" else ("cessé" if statut_global == "C" else None)
+
+            siren_retour = r.get("siren") or siren
+            url_reelle = f"{self.FICHE_BASE}/{siren_retour}" if siren_retour else fiche_url
+
+            return {
+                "raison_sociale": r.get("nom_complet") or r.get("denomination") or None,
+                "siren": siren_retour or None,
+                "siret_siege": siege.get("siret") or None,
+                "forme_juridique": r.get("nature_juridique") or r.get("libelle_nature_juridique_entreprise") or None,
+                "adresse_siege": self._build_adresse(siege),
+                "statut": statut,
+                "date_creation": r.get("date_creation") or None,
+                "date_fermeture": r.get("date_cessation_activite") or None,
+                "capital_social": r.get("capital_social") or None,
+                "code_ape": r.get("activite_principale") or siege.get("activite_principale") or None,
+                "etablissements": etablissements,
+                "source": self.SOURCE_NAME,
+                "url_source": url_reelle,
+                "date_extraction": datetime.now().isoformat(),
+                "erreur": None,
+            }
+
+        except requests.exceptions.Timeout:
+            return self.empty_result(url=fiche_url, erreur="Timeout")
+        except requests.exceptions.RequestException as e:
+            return self.empty_result(url=fiche_url, erreur=f"Erreur réseau : {e}")
+        except Exception as e:
+            return self.empty_result(url=fiche_url, erreur=f"Erreur inattendue : {e}")
+
+    def _build_adresse(self, etab: dict) -> str | None:
+        if not etab:
+            return None
+        adresse_complete = etab.get("adresse") or etab.get("geo_adresse")
+        if adresse_complete:
+            return adresse_complete.upper()
+        num = etab.get("numero_voie") or ""
+        type_v = etab.get("type_voie") or ""
+        nom_v = etab.get("libelle_voie") or ""
+        cp = etab.get("code_postal") or ""
+        ville = etab.get("libelle_commune") or ""
+        parts = []
+        if nom_v:
+            parts.append(f"{num} {type_v} {nom_v}".strip())
+        if cp and ville:
+            parts.append(f"{cp} {ville}")
+        return ", ".join(p for p in parts if p) or None

@@ -1,0 +1,408 @@
+====================================================================================================================================
+                    DESCRIPTIF FONCTIONNEL COMPLET — AGENT IA EVORIEL FRS
+====================================================================================================================================
+Date de creation     : 11/07/2026 a 23:47
+Projet               : Agent IA Evoriel Frs
+Agent                : Antigravity / Antigraviton
+Regle de redaction   : Aucun terme technique de code — langage accessible a tous
+====================================================================================================================================
+
+====================================================================================================================================
+INDEX DES VERSIONS
+====================================================================================================================================
+Version | Date             | Etapes modifiees                 | Resume du changement
+-------|------------------|---------------------------------|----------------------------------
+V19     | 12/07/2026       | 4, 5                           | Refonte anti-bot human-in-the-loop | InteractiveConnector | selectolax unifié | 2Captcha/patchright/tenacity supprimés
+V18 s3  | 12/07/2026       | 4                              | Credentials API (clé intégration INSEE + SSO INPI) | Parsing /siret corrigé | 124 étabs INPI
+V18 s2  | 12/07/2026       | 5                              | Fiche synthèse : largeur colonne, "fermé"/"Non conforme", statut INPI, étabs par source
+V18     | 12/07/2026       | 4                              | INPI API REST RNE (fin du scraping Playwright, plus de Cloudflare)
+V17     | 12/07/2026       | 5                              | Interface vocale améliorée (pulse, états, remplissage fiable)
+V16     | 12/07/2026       | 4, 5                          | INPI import fix + INSEE OAuth2 + colonne Erreur tableau
+V13     | 12/07/2026       | 2, 3, 4, 5, 6, 7, 8          | Code Et. NIC + adresse différente gras + nouvelles formes juridiques
+V12     | 12/07/2026       | 1, 2, 3, 4, 5, 6, 7, 8       | INPI mapping juridique + nouveau dossier V12
+V11/V10 | 12/07/2026       | 1, 2, 3, 4, 6, 7, 8           | INSEE, normalizer, statut, emoji, Nb Etbs, synchro V10
+V11     | 11/07/2026       | 1, 5, 6                     | Design global, iframes, liens sources
+V01     | 11/07/2026       | Creation initiale               | Description initiale complete
+====================================================================================================================================
+
+************************************************************************************************************************************
+VERSION : V19 — Refonte anti-bot human-in-the-loop
+DATE    : 12/07/2026
+************************************************************************************************************************************
+JOURNAL DES DELTA — CE QUI A CHANGE DEPUIS V18
+------------------------------------------------------------------------------------------------------------------------------------
+Etape 4 — Regles metier et controles :
+  - INPI, Pappers, Infogreffe ne sont plus interrogeables automatiquement.
+  - A la place, l'utilisateur doit valider manuellement chaque source bloque par un anti-bot.
+  - Un navigateur internet s'ouvre (fenetre visible) avec le site de la source charge.
+  - L'utilisateur resout le CAPTCHA ou Cloudflare (environ 20 secondes).
+  - Une fois la page visible, l'utilisateur clique sur "Scraper & Fermer" pour recuperer les donnees.
+  - Le programme analyse la page avec selectolax (parseur HTML rapide en Python).
+  - Les resultats sont ajoutes au tableau de comparaison comme les sources auto.
+  - Les 3 connecteurs partagent une base commune InteractiveConnector (open_browser + scrape_and_close).
+Etape 5 — Interactions utilisateur :
+  - Nouvelle section "Validation Humaine 🔴🟡🟢" sous les resultats automatiques.
+  - Chaque source anti-bot a un bouton "Ouvrir" (🔴) qui lance le navigateur.
+  - Apres resolution humaine, un bouton "Scraper & Fermer" (🟡) extrait les donnees.
+  - Quand le scraping est termine, le statut passe en 🟢 et les donnees apparaissent.
+  - Les resultats sont conserves en memoire le temps de la session Streamlit.
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V18 (Session 3 — Credentials API)
+DATE    : 12/07/2026
+************************************************************************************************************************************
+JOURNAL DES DELTA — CE QUI A CHANGE DEPUIS V18s2
+------------------------------------------------------------------------------------------------------------------------------------
+Etape 4 — Regles metier et controles :
+  - INSEE utilise désormais une clé d'intégration (X-INSEE-Api-Key-Integration) au lieu d'OAuth2.
+  - INPI : correction du login SSO (champ "username" au lieu de "email") — connexion fonctionnelle.
+  - INPI : les données sont correctement extraites de l'API RNE (formality.content.personneMorale).
+  - INSEE : le SIREN est lu depuis etablissements[0].siren, le siège via nicSiegeUniteLegale.
+  - Tests réels SIREN 775733835 : INPI → 124 établissements, INSEE → 20 établissements.
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V18
+DATE    : 12/07/2026
+************************************************************************************************************************************
+JOURNAL DES DELTA — CE QUI A CHANGE DEPUIS V17
+------------------------------------------------------------------------------------------------------------------------------------
+Etape 4 — Regles metier et controles :
+  - INPI ne fait plus appel a un navigateur (Playwright) mais a l'API REST officielle du RNE.
+  - Authentification : connexion SSO (email/mot de passe) → token JWT → requetes API.
+  - Donnees recuperees en JSON structure (plus de parsing HTML).
+  - Plus de blocage Cloudflare, plus de timeouts liees au scraping.
+  - Configuration simplifiee : parametres de scraping supprimes (delais, headless, navigation privee).
+  - INPI devient aussi rapide et fiable que les autres connecteurs REST.
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V17
+DATE    : 12/07/2026
+************************************************************************************************************************************
+JOURNAL DES DELTA — CE QUI A CHANGE DEPUIS V16
+------------------------------------------------------------------------------------------------------------------------------------
+Etape 5 — Interactions utilisateur   : Interface vocale améliorée :
+  - Pendant l'écoute : bouton rouge pulsant avec animation "pulse", point rouge clignotant "J'écoute... Parlez maintenant"
+  - Après transcription : message vert "✓ Transcrit — appuyez sur Entrée pour envoyer" + texte transcrit entre guillemets
+  - Le texte transcrit remplit automatiquement la barre de chat (prêt à envoyer après relecture/modification)
+  - Messages d'erreur personnalisés (micro refusé, pas de parole, etc.)
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V16
+DATE    : 12/07/2026
+************************************************************************************************************************************
+JOURNAL DES DELTA — CE QUI A CHANGE DEPUIS V13
+------------------------------------------------------------------------------------------------------------------------------------
+Etape 4 — Regles metier et controles : OAuth2 client-credentials pour INSEE (token endpoint)
+                                        au lieu du Bearer direct qui echouait en 401.
+Etape 5 — Interactions utilisateur   : Nouvelle colonne "Erreur" dans le tableau de comparaison
+                                        affichant les messages d'erreur des connecteurs.
+------------------------------------------------------------------------------------------------------------------------------------
+
+************************************************************************************************************************************
+VERSION : V11
+DATE    : 11/07/2026 a 23:47
+************************************************************************************************************************************
+JOURNAL DES DELTA — CE QUI A CHANGE DEPUIS V01
+------------------------------------------------------------------------------------------------------------------------------------
+Etape 1 — Visuel et animations       : Correction des couleurs (tabs, boutons, bordures, separeteurs),
+                                         style ajoute dans les zones encadrees isolees (tableau, microphone)
+Etape 2 — Donnees d'entree           : Liens vers les sites sources desormais toujours presents,
+                                         meme pour les sources qui n'ont pas pu etre consultees
+Etape 3 — Tri et organisation        : Aucun changement
+Etape 4 — Regles metier et controles : Aucun changement
+Etape 5 — Interactions utilisateur   : Correction de textes qui s'affichaient litteralement
+                                         (sauts de ligne visibles, titres non interpretes)
+Etape 6 — Donnees de sortie          : Liens sources dans le tableau de comparaison
+------------------------------------------------------------------------------------------------------------------------------------
+
+====================================================================================================================================
+ETAT COMPLET DU PROGRAMME A LA VERSION V11
+====================================================================================================================================
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ETAPE 1 — COMPORTEMENT VISUEL ET ANIMATIONS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ECRAN PRINCIPAL :
+La page d'accueil se presente comme un tableau de bord en un seul bloc qui
+defile verticalement. Le fond est d'un gris tres fonce, presque noir. En haut
+se trouve un titre en lettres blanches : "Agent IA V11 - Audit & Corroboration",
+accompagne d'un petit badge gris clair indiquant "4-6 sources".
+
+Juste en dessous, trois onglets sont alignes horizontalement :
+  - "Recherche Unitaire" avec une loupe
+  - "Traitement en Lot" avec un dossier
+  - "Assistant IA" avec un message
+
+L'onglet actif a un trait fin bleu vif soulignant son texte. Les onglets
+inactifs sont en gris clair sans soulignement. Au survol de la souris, le
+texte devient legerement plus clair.
+
+CADRES ET ZONES :
+Chaque section importante est entouree d'un cadre aux coins legerement arrondis,
+d'un gris legerement plus clair que le fond, sur un fond d'un gris bleute fonce.
+Les champs de saisie (texte SIREN, raison sociale, zone de texte libre) ont
+une bordure gris clair qui devient bleu vif lorsqu'on clique dedans.
+
+BOUTON PRINCIPAL :
+Le bouton "Verifier" est ecrit en blanc sur fond gris intermediaire. Au survol,
+le texte devient gris perle. Son apparence est celle d'un bouton rectangulaire
+aux coins legerement arrondis.
+
+SEPARATEURS :
+Les traits horizontaux qui separent les sections sont fins, d'un gris clair,
+avec un espacement modere au-dessus et en dessous (environ la largeur d'un
+pouce).
+
+ZONE DE DEPOT DE FICHIER :
+La zone ou l'on peut glisser un fichier Excel apparait comme un cadre en
+pointilles gris clair, sur fond fonce identique au reste.
+
+TABLEAU DE COMPARAISON (dans un encadre isole) :
+Ce tableau apparait dans une zone speciale qui a son propre style, isolee du
+reste de la page. Il peut defiler verticalement si le contenu est trop long.
+La premiere ligne (en-tete) reste toujours visible quand on defile, comme
+un bloc-notes dont la regle du haut reste fixe.
+  - Les titres de colonnes ont un fond gris intermediaire.
+  - Les valeurs concordantes entre sources sont en vert clair avec un tres
+    leger fond vert.
+  - Les valeurs discordantes sont en orange clair avec un tres leger fond orange.
+  - Les valeurs absentes sont en gris clair.
+  - La ligne "Excel" a un filet bleu sur le cote gauche.
+  - Les liens "Ouvrir" sont en bleu vif.
+  - Au survol d'une ligne, le fond devient legerement plus clair.
+  - En cliquant sur une cellule, le fond devient bleu et le mot "Copie" apparait.
+
+ZONE DE CHAT (assistant conversationnel) :
+La zone de discussion ressemble a une messagerie instantanee. Les messages
+de l'utilisateur apparaissent a droite avec un fond sombre, ceux de l'assistant
+a gauche avec un fond gris legerement plus clair. Chaque message est precede
+d'un petit icone (bonhomme pour l'utilisateur, robot pour l'assistant).
+
+BOUTON MICROPHONE :
+Un petit bouton rond apparait a cote du champ de saisie du chat. Au clic,
+il devient bleu vif, une petite animation de cercles concentriques pulsant
+indique que le programme ecoute. Au survol, le bouton devient legerement
+plus clair.
+
+LOADING :
+Pendant que le programme interroge les sources, un cercle qui tourne
+apparait, de couleur bleu vif.
+
+ZONE D'INFORMATION :
+Les messages d'information s'affichent dans une boite bleue, les reussites
+dans une boite verte, et les avertissements dans une boite orange.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ETAPE 2 — STRUCTURE EXACTE DES DONNEES D'ENTREE
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+L'utilisateur peut fournir des informations de deux manieres : en tapant
+manuellement ou en important un fichier.
+
+SAISIE MANUELLE (Onglet "Recherche Unitaire") :
+Cinq champs sont disponibles :
+  - "SIREN (9 chiffres)" : un nombre de 9 chiffres, sans espaces ni points.
+  - "Raison sociale" : le nom officiel de la societe, en toutes lettres.
+  - Coller un extrait (Kbis, fiche...) : une grande zone de texte ou l'on
+    peut coller n'importe quel texte contenant des informations sur une
+    entreprise (extrait KBIS, fiche infogreffe, annuaire...). Ce texte est
+    analyse par un assistant specialise qui en extrait automatiquement les
+    informations utiles (SIREN, raison sociale, adresse, forme juridique...).
+
+FICHIER IMPORTE (Onglet "Traitement en Lot") :
+L'utilisateur peut deposer un fichier Excel contenant des donnees d'entreprises.
+Le fichier attendu contient des colonnes avec les informations suivantes :
+  - "siren" (le numero SIREN a 9 chiffres)
+  - "raison_sociale" (le nom de l'entreprise)
+  - "siret" (optionnel, le numero SIRET a 14 chiffres)
+  - "forme_juridique" (optionnel, par exemple "SA", "SAS", "SARL")
+  - "adresse" (optionnel, l'adresse du siege)
+   - "statut" (optionnel, par exemple "Actif" ou "Fermé")
+
+Si des colonnes sont manquantes, le programme les ignore et continue avec
+celles disponbles. Le fichier peut contenir jusqu'a 50 lignes d'entreprises.
+
+SOURCES INTERROGEES AUTOMATIQUEMENT :
+Pour chaque entreprise, le programme consulte automatiquement 6 sources
+publiques :
+  1. Infogreffe : le registre officiel du commerce (consulte via navigateur)
+  2. Pappers : portail juridique prive (consulte via navigateur)
+  3. INSEE : l'Institut National de la Statistique (via service en ligne)
+   4. INPI : l'Institut National de la Propriete Industrielle (via API REST)
+  5. entreprises.gouv.fr : le portail officiel des entreprises
+  6. data.gouv.fr : la plateforme ouverte des donnees publiques
+
+Chaque source a un delai d'attente maximum d'environ 6 secondes. Si une
+source ne repond pas dans ce delai, elle est ignoree et le programme continue
+avec les autres.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ETAPE 3 — LOGIQUE DE TRI ET D'ORGANISATION INTERNE
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Les informations collectees aupres des 6 sources sont rangees dans un tableau
+de comparaison. L'ordre des sources est toujours le meme, de gauche a droite :
+  1. La ligne "Excel" (donnees fournies par l'utilisateur)
+  2. Infogreffe
+  3. Pappers
+  4. INSEE
+  5. INPI
+  6. entreprises.gouv.fr
+  7. data.gouv.fr
+
+Chaque ligne est comparee sur 7 colonnes : Raison Sociale, SIREN,
+Etablissement (Siege), Forme Juridique, Adresse, Statut, Nombre
+d'Etablissements, et URL source.
+
+Les etablissements (sieges sociaux et secondaires) de chaque source sont
+regroupes dans un tableau filtr able. L'utilisateur peut choisir :
+  - de voir tous les etablissements, seulement les actifs, ou seulement les fermes
+  - de filtrer par source
+
+Les etablissements sont affiches avec un cercle vert pour les actifs et
+un cercle rouge pour les fermes. La premiere colonne du tableau contient
+un crochet pour le siege social.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ETAPE 4 — CONTROLES ET REGLES METIER
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+COMPARAISON DES INFORMATIONS :
+Pour chaque champ (raison sociale, SIREN, adresse, statut...), le programme
+compare ce que l'utilisateur a fourni avec ce que chaque source indique.
+
+La regle est la suivante :
+  - Si au moins 2 sources differentes donnent des informations concordantes
+    (c'est-a-dire tres similaires a 85% ou plus), le verdict pour ce champ
+    est "CORRECT" : les donnees fournies sont jugees fiables.
+  - Si des sources donnent des informations differentes de celles fournies,
+    le verdict est "A CORRIGER" pour ce champ.
+  - Si aucune source ne fournit d'information sur ce champ, le verdict est
+    "NON TROUVE".
+
+VERDICT GLOBAL :
+Le verdict global de l'entreprise depend de la majorite des verdicts
+individuels :
+  - "CONFORME" si la plupart des champs sont corrects
+  - "A CORRIGER" si la plupart des champs presentent des ecarts
+  - "INCONNU" si la plupart des champs n'ont pas ete trouves
+
+VALIDATION DU SIREN :
+Avant de lancer les recherches, le programme verifie que le SIREN fourni
+contient bien 9 chiffres. Si ce n'est pas le cas, un message d'erreur
+s'affiche et la recherche ne demarre pas.
+
+CAS LIMITES :
+  - Si aucun SIREN ni raison sociale n'est fourni : message d'erreur "Saisissez
+    un SIREN, une raison sociale, ou collez un texte."
+  - Si le texte libre est utilise : le programme tente d'abord d'extraire
+    les informations avec l'assistant intelligence. Si l'extraction echoue,
+    le programme utilise ce qui a ete saisi manuellement.
+  - Si une source est injoignable (delai depasse) : elle apparait dans le
+    tableau avec des tirets, mais un lien vers son site est tout de meme
+    fourni pour que l'utilisateur puisse verifier manuellement.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ETAPE 5 — INTERACTIONS UTILISATEUR ET CAS PARTICULIERS
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ONGLET "RECHERCHE UNITAIRE" :
+  - L'utilisateur tape un SIREN dans le premier champ, un nom dans le second,
+    ou colle un extrait dans la grande zone de texte.
+  - Il clique sur "Verifier".
+  - Pendant la recherche (quelques secondes), un cercle tournant s'affiche.
+  - Les resultats apparaissent en dessous : verdict, resume, fiche de synthese,
+    tableau comparatif, etablissements, chat.
+  - L'utilisateur peut cliquer sur une cellule du tableau pour copier son
+    contenu dans le presse-papier.
+  - Il peut cliquer sur "Ouvrir" pour acceder directement a la fiche
+    entreprise sur le site de la source.
+  - Il peut filtrer les etablissements par statut (Tous / Actifs / Fermes)
+    et par source.
+  - Il peut telecharger un rapport Excel complet via le bouton
+    "Telecharger rapport Excel".
+  - Il peut poser des questions a l'assistant intelligence en tapant dans
+    le champ de chat ou en utilisant le microphone.
+
+ONGLET "TRAITEMENT EN LOT" :
+  - L'utilisateur depose un fichier Excel ou clique pour le selectionner.
+  - Il clique sur "Lancer le traitement".
+  - Les resultats s'affichent entreprise par entreprise avec le meme format
+    que la recherche unitaire.
+  - Un rapport Excel global peut etre telecharge.
+
+ONGLET "ASSISTANT IA" :
+  - L'utilisateur peut discuter avec l'assistant a propos des resultats
+    de la derniere recherche effectuee.
+  - Le champ de saisie accepte le texte tape ou la dictee vocale.
+
+TRANSFORMATIONS AUTOMATIQUES :
+  - Les adresses sont nettoyees : toute reference a un SIRET en fin de ligne
+    est automatiquement retiree.
+  - Les formes juridiques sont normalisees : par exemple "SA" reste "SA",
+    "SARL" est reconnue comme "SARL", etc.
+  - Les SIRET sont tronques pour n'afficher que les 5 derniers chiffres
+    (le numero d'etablissement).
+
+COMPORTEMENT VOCAL :
+  - L'utilisateur clique sur le bouton microphone.
+  - Le programme lui demande l'autorisation d'acceder au microphone.
+  - Un cercle bleu pulsant indique que l'ecoute est activee.
+  - L'utilisateur parle, le programme transcrit sa voix en texte.
+  - Le texte transcrit apparait dans le champ de saisie du chat.
+  - L'utilisateur doit valider manuellement en appuyant sur Entree ou en
+    cliquant sur le bouton d'envoi.
+  - Apres 5 secondes de silence, l'ecoute s'arrete automatiquement.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ETAPE 6 — STRUCTURE EXACTE DES DONNEES DE SORTIE
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+AFFICHAGE A L'ECRAN :
+Le programme affiche directement les resultats dans la page web :
+   - Un verdict global (CONFORME, A CORRIGER, ou INCONNU) avec un emoji
+     (✅ pour conforme, ❌ pour a corriger ou inconnu) et une couleur distinctive.
+  - Un resume en francais, redige par l'assistant intelligence, expliquant
+    les points d'attention.
+  - Une fiche de synthese listant 5 champs (raison sociale, forme legale,
+    SIREN, adresse, statut), chaque champ etant accompagne d'un verdict
+    individuel et des ecarts constates.
+  - Un tableau comparatif des 6 sources, 8 colonnes, avec des codes
+     couleur (vert = ok, orange = a corriger, gris = absent, vert/rouge pour le statut).
+  - La liste des etablissements avec leur statut, filtrable.
+
+FICHIER EXCEL EXPORTE (3 feuilles) :
+Le rapport Excel contient trois feuilles :
+
+Feuille 1 - "Comparaison Pivot" :
+  Un tableau avec, de gauche a droite :
+  - Raison sociale, SIREN, SIRET Siege, Forme, Adresse, Statut,
+    Date creation, Date fermeture, Capital
+  - Puis, pour chacune des 6 sources : Raison sociale, SIREN, SIRET,
+    Adresse, Siege, Statut, Date fermeture, Source, URL source
+  - Un lien cliquable "Voir fiche" est present pour chaque source.
+
+Feuille 2 - "Etablissements" :
+  La liste de tous les etablissements (toutes sources confondues) avec :
+  Raison Sociale, SIREN, SIRET, Adresse, Siege, Statut, Date Fermeture,
+  Source, URL.
+
+Feuille 3 - "Debug Sources" :
+  Les donnees brutes de chaque source, chaue source ayant ses propres
+  colonnes, avec le verdict et le resume.
+
+NOM DU FICHIER EXPORTE :
+Le fichier est nomme automatiquement avec le SIREN ou le nom de l'entreprise
+et la date du jour : "Rapport_Audit_[SIREN]_[JJ-MM-AAAA].xlsx".
+
+LIENS VERS LES SOURCES :
+Pour chaque source, meme si elle n'a pas pu etre interrogee (delai depasse,
+cle API manquante), un lien vers sa page de recherche ou de fiche est
+toujours fourni, construit a partir du SIREN de l'entreprise.
+
+************************************************************************************************************************************

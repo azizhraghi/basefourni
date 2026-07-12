@@ -1,0 +1,51 @@
+https://infogreffe.fr
+
+https://www.pappers.fr/
+
+https://avis-situation-sirene.insee.fr/
+
+https://https://data.inpi.fr/
+
+https://entreprises.gouv.fr
+
+https://data.gouv.fr
+
+
+api.gouv.fr/documentation/sirene_v3
+	
+data.gouv.fr/dataservices/api-recherche-dentreprises
+	
+data.gouv.fr/dataservices/api-entreprise
+	
+entreprise.api.gouv.fr/catalogue/insee/adresse_etablissements
+
+opensirene.fr/api
+
+
+
+login session pour API 
+
+https://portail-api.insee.fr/
+login :  najd.benthabet@gmail.com
+mot de passe : Aco*97661271*
+Clé API : 6eaf0377-dfe6-4bba-af03-77dfe65bba58
+
+curl --header "X-INSEE-Api-Key-Integration: 6eaf0377-dfe6-4bba-af03-77dfe65bba58" \
+     https://api.insee.fr/api-sirene/3.11
+
+
+https://data.inpi.fr/
+login :  najd.benthabet@gmail.com
+mot de passe : Aco*97661271*
+
+
+
+
+
+
+
+
+
+
+
+
