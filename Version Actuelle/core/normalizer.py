@@ -131,14 +131,80 @@ def normalize_adresse(value: str | None) -> str | None:
 
 
 def normalize_statut(value: str | None) -> str | None:
-    """Normalise un statut : 'actif' | 'cessé' | None."""
+    """Normalise un statut : 'actif' | 'fermé' | None."""
     if value is None:
         return None
     v = str(value).lower().strip()
-    if any(x in v for x in ["actif", "activ", "ouvert", "a"]):
+    # Exact single-letter matches (API codes INSEE)
+    if v == "a":
         return "actif"
-    if any(x in v for x in ["cesse", "cessé", "ferm", "radi", "dissol", "liqui", "c"]):
+    if v == "c":
         return "fermé"
+    # Substring matches for full words
+    if any(x in v for x in ["actif", "activ", "ouvert", "immatricul"]):
+        return "actif"
+    if any(x in v for x in ["cessé", "cesse", "fermé", "ferme", "radié", "radie",
+                              "dissol", "liquid", "clos", "clôtur"]):
+        return "fermé"
+    return None
+
+
+FRENCH_MONTHS = {
+    "janvier": "01", "février": "02", "mars": "03", "avril": "04",
+    "mai": "05", "juin": "06", "juillet": "07", "août": "08",
+    "septembre": "09", "octobre": "10", "novembre": "11", "décembre": "12",
+    "fevrier": "02", "aout": "08", "decembre": "12",
+    "jan": "01", "fev": "02", "fév": "02", "mar": "03", "avr": "04",
+    "jui": "06", "jul": "07", "aoû": "08", "sep": "09", "oct": "10",
+    "nov": "11", "dec": "12", "déc": "12",
+}
+
+
+def normalize_date(value: str | None) -> str | None:
+    """
+    Normalise une date en format YYYY-MM-DD.
+    Gère : ISO (2024-01-15), FR (15/01/2024), texte (15 janvier 2024), partiel (01/2024).
+    """
+    if not value:
+        return None
+    v = str(value).strip()
+    if not v or v.lower() in ("none", "nan", "-", ""):
+        return None
+
+    # ISO: 2024-01-15 or 2024-01-15T...
+    m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})", v)
+    if m:
+        return f"{m.group(1)}-{m.group(2).zfill(2)}-{m.group(3).zfill(2)}"
+
+    # FR: 15/01/2024 or 15-01-2024
+    m = re.match(r"^(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})$", v)
+    if m:
+        return f"{m.group(3)}-{m.group(2).zfill(2)}-{m.group(1).zfill(2)}"
+
+    # Partial: 01/2024 or 2024
+    m = re.match(r"^(\d{1,2})[/\-.](\d{4})$", v)
+    if m:
+        return f"{m.group(2)}-{m.group(1).zfill(2)}-01"
+
+    # Text: "15 janvier 2024" or "janvier 2024"
+    v_lower = v.lower().strip()
+    for month_name, month_num in FRENCH_MONTHS.items():
+        if month_name in v_lower:
+            # "15 janvier 2024"
+            m = re.match(r"(\d{1,2})\s+" + re.escape(month_name) + r"\s+(\d{4})", v_lower)
+            if m:
+                return f"{m.group(2)}-{month_num}-{m.group(1).zfill(2)}"
+            # "janvier 2024"
+            m = re.match(re.escape(month_name) + r"\s+(\d{4})", v_lower)
+            if m:
+                return f"{m.group(1)}-{month_num}-01"
+            break
+
+    # Year only: "2024"
+    m = re.match(r"^(\d{4})$", v)
+    if m:
+        return f"{m.group(1)}-01-01"
+
     return None
 
 

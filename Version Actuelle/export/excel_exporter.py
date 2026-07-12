@@ -249,7 +249,7 @@ def _build_sheet_comparative(ws, results: list[dict]):
 
 # ── Construction Feuille 2 : Établissements ─────────────────
 def _build_sheet_etablissements(ws, results: list[dict]):
-    headers = ["Raison Sociale", "SIREN", "SIRET", "Adresse", "Siège", "Statut", "Date Fermeture", "Source", "URL"]
+    headers = ["Raison Sociale", "SIREN", "SIRET", "Adresse", "Type", "Siège", "Statut", "Date Ouverture", "Date Fermeture", "Source", "URL"]
     row = 1
     for col, h in enumerate(headers, 1):
         c = ws.cell(row=row, column=col, value=h)
@@ -264,14 +264,17 @@ def _build_sheet_etablissements(ws, results: list[dict]):
         for src, src_res in entry.get("source_results", {}).items():
             for etab in src_res.get("etablissements", []):
                 statut_etab = etab.get("statut", "")
+                is_siege = etab.get("est_siege") or (etab.get("type") or "").lower() == "principal"
                 etab_fill = _fill(COLOR_CORRECTE if statut_etab == "actif" else COLOR_NON_TROUVE)
                 vals = [
                     excel_row.get("raison_sociale"),
                     excel_row.get("siren"),
                     etab.get("siret"),
                     etab.get("adresse"),
-                    "✓ Siège" if etab.get("est_siege") else "",
+                    "Siège" if is_siege else "Secondaire",
+                    "✓" if is_siege else "",
                     "🟢 Actif" if statut_etab == "actif" else "🔴 Fermé",
+                    etab.get("date_ouverture"),
                     etab.get("date_fermeture"),
                     src,
                     src_res.get("url_source"),
@@ -286,11 +289,13 @@ def _build_sheet_etablissements(ws, results: list[dict]):
     ws.column_dimensions["B"].width = 12
     ws.column_dimensions["C"].width = 16
     ws.column_dimensions["D"].width = 40
-    ws.column_dimensions["E"].width = 10
-    ws.column_dimensions["F"].width = 12
-    ws.column_dimensions["G"].width = 14
-    ws.column_dimensions["H"].width = 20
-    ws.column_dimensions["I"].width = 45
+    ws.column_dimensions["E"].width = 12
+    ws.column_dimensions["F"].width = 10
+    ws.column_dimensions["G"].width = 12
+    ws.column_dimensions["H"].width = 14
+    ws.column_dimensions["I"].width = 14
+    ws.column_dimensions["J"].width = 20
+    ws.column_dimensions["K"].width = 45
     ws.freeze_panes = "A2"
 
 

@@ -24,7 +24,8 @@ except ImportError:
 
 from core.normalizer import (
     normalize_text, normalize_siren, normalize_siret,
-    normalize_adresse, normalize_statut, normalize_forme_juridique
+    normalize_adresse, normalize_statut, normalize_forme_juridique,
+    normalize_date
 )
 
 # Sources prioritaires pour le décompte
@@ -70,6 +71,20 @@ def compare_field(excel_val: str | None, source_val: str | None, field_type: str
         norm_excel = normalize_adresse(excel_val)
         norm_source = normalize_adresse(source_val)
         return compare_text_similarity(norm_excel, norm_source, threshold=75)
+
+    if field_type == "code_ape":
+        # Normalize: strip dots, spaces, case → "62.01Z" == "6201Z"
+        import re as _re
+        a = _re.sub(r"[\s.\-]", "", str(excel_val).upper())
+        b = _re.sub(r"[\s.\-]", "", str(source_val).upper())
+        return a == b
+
+    if field_type == "date":
+        norm_a = normalize_date(excel_val)
+        norm_b = normalize_date(source_val)
+        if norm_a and norm_b:
+            return norm_a == norm_b
+        return False
 
     # Default: texte général (raison sociale etc.)
     norm_excel = normalize_text(excel_val)
@@ -118,6 +133,8 @@ def compare_company(excel_row: dict, source_results: list[dict]) -> dict:
         ("forme_juridique", "forme"),
         ("adresse_siege",   "adresse"),
         ("statut",          "statut"),
+        ("date_creation",   "date"),
+        ("code_ape",        "code_ape"),
     ]
 
     EXCEL_KEYS = {
@@ -127,6 +144,8 @@ def compare_company(excel_row: dict, source_results: list[dict]) -> dict:
         "forme_juridique": "forme_juridique",
         "adresse_siege":   "adresse",
         "statut":          "statut",
+        "date_creation":   "date_creation",
+        "code_ape":        "code_ape",
     }
 
     # Filtrer les sources avec données
@@ -198,7 +217,7 @@ def compare_company(excel_row: dict, source_results: list[dict]) -> dict:
                 fields_result[field_key]["valeur_excel"] = most_common
 
     # Verdict global : basé sur les champs prioritaires (SIREN, raison_sociale, statut)
-    cles_verdict = ["siren", "raison_sociale", "statut"]
+    cles_verdict = ["siren", "raison_sociale", "statut", "code_ape"]
     verdicts_cles = [fields_result[k]["verdict"] for k in cles_verdict if k in fields_result]
 
     nb_conforme = sum(1 for v in verdicts_cles if v == "CORRECTE")

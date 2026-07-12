@@ -1,4 +1,4 @@
-from connectors.base import BaseConnector, InteractiveConnector, EMPTY_RESULT_TEMPLATE
+from connectors.base import BaseConnector, EMPTY_RESULT_TEMPLATE
 from connectors.infogreffe import InfogreffeConnector
 from connectors.pappers import PappersConnector
 from connectors.insee import INSEEConnector
@@ -8,7 +8,6 @@ from connectors.data_gouv import DataGouvConnector
 
 __all__ = [
     "BaseConnector",
-    "InteractiveConnector",
     "EMPTY_RESULT_TEMPLATE",
     "InfogreffeConnector",
     "PappersConnector",
@@ -16,9 +15,10 @@ __all__ = [
     "INPIConnector",
     "EntreprisesGouvConnector",
     "DataGouvConnector",
+    "ALL_CONNECTORS_ORDERED",
 ]
 
-# Ordre de priorité (conf Q10 client)
+# Ordre de priorité des sources — tous automatiques
 ALL_CONNECTORS_ORDERED = [
     ("Infogreffe",          InfogreffeConnector),
     ("Pappers",             PappersConnector),

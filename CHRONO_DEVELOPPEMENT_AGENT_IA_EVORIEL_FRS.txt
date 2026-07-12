@@ -201,3 +201,18 @@ Travaux effectués :
   [~] 6 fichiers TXT mis à jour : ARCHITECTURE, PLAN, HISTORIQUE, DESCRIPTIF, JOURNAL, CHRONO
 ====================================================================================================================================-
 
+
+
+-----------------------------------------------------------------------------------------------------------------------------------
+SESSION - V21 (Mise à jour onglet Établissements)
+-----------------------------------------------------------------------------------------------------------------------------------
+Date        : 12/07/2026
+-----------------------------------------------------------------------------------------------------------------------------------
+Travaux effectués :
+  [~] app.py : Ajout filtres Statut, Type, Source et déduplication par SIRET
+  [~] app.py : Suppression des sélecteurs de date Ouverture/Fermeture
+  [~] insee.py : Fix de date_fermeture pour récupérer la dateDebut si établissement fermé
+  [~] Fichiers TXT mis à jour
+====================================================================================================================================
+
+[12/07/2026] V21.1 : UI Table des établissements + Deduplication sources.

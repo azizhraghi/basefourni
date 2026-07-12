@@ -96,7 +96,7 @@ def _call_groq(prompt: str, max_tokens: int = 800, json_mode: bool = True) -> tu
 def _call_mistral(prompt: str, max_tokens: int = 800, json_mode: bool = True) -> tuple[str, float]:
     """Appelle Mistral et retourne (contenu, durée_ms)."""
     t0 = time.time()
-    from mistralai import Mistral
+    from mistralai.client import Mistral
     client = Mistral(api_key=MISTRAL_API_KEY)
     kwargs = dict(
         model=MISTRAL_MODEL,
@@ -211,11 +211,15 @@ def _generate_summary_local(comparison_result: dict, company_name: str) -> str:
 
 
 # ── Évaluation Sémantique d'Identité (LLM) ───────────────────
+from functools import lru_cache
+
+@lru_cache(maxsize=256)
 def is_semantically_identical(val1: str, val2: str, field_type: str) -> bool:
     """
     Demande au LLM si deux valeurs sont sémantiquement identiques.
     Utilisé pour des cas où la comparaison exacte ou RapidFuzz échoue légèrement
     mais que le sens (adresse, forme juridique, raison sociale) est le même.
+    Cached via LRU to avoid redundant API calls across sources.
     """
     if not val1 or not val2:
         return False
@@ -288,7 +292,7 @@ Consignes :
     # Fallback Mistral
     if MISTRAL_API_KEY:
         try:
-            from mistralai import Mistral
+            from mistralai.client import Mistral
             client = Mistral(api_key=MISTRAL_API_KEY)
             response = client.chat.complete(
                 model=MISTRAL_MODEL,

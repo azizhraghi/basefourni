@@ -372,3 +372,8 @@ FICHIERS MODIFIES :
 
 RESULTAT : succes (sélecteurs CSS réels à déterminer par inspection DOM)
 ------------------------------------------------------------------------------------------------------------------------------------
+
+
+[Session V21 - 12/07/2026]
+USER : Demande l'ajout de filtres sur les établissements, puis la suppression des date pickers, et de corriger l'affichage de la date de fermeture.
+AGENT : Implémentation de la V21 avec le filtre Type, correction du parsing INSEE, et mise à jour des logs TXT.

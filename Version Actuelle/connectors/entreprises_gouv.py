@@ -66,6 +66,15 @@ class EntreprisesGouvConnector(BaseConnector):
             siren_retour = r.get("siren") or siren
             url_reelle = f"{self.FICHE_BASE}/{siren_retour}" if siren_retour else fiche_url
 
+            # Dirigeant
+            dirigeant = None
+            dirigeants_list = r.get("dirigeants", [])
+            if dirigeants_list:
+                d = dirigeants_list[0]
+                prenom = d.get("prenom") or ""
+                nom = d.get("nom") or ""
+                dirigeant = f"{prenom} {nom}".strip() or None
+
             return {
                 "raison_sociale": r.get("nom_complet") or r.get("denomination") or None,
                 "siren": siren_retour or None,
@@ -77,7 +86,10 @@ class EntreprisesGouvConnector(BaseConnector):
                 "date_fermeture": r.get("date_cessation_activite") or None,
                 "capital_social": r.get("capital_social") or None,
                 "code_ape": r.get("activite_principale") or siege.get("activite_principale") or None,
+                "dirigeant": dirigeant,
                 "etablissements": etablissements,
+                "nb_etablissements": r.get("nombre_etablissements") or len(etablissements) or None,
+                "nb_etablissements_ouverts": r.get("nombre_etablissements_ouverts"),
                 "source": self.SOURCE_NAME,
                 "url_source": url_reelle,
                 "date_extraction": datetime.now().isoformat(),

@@ -1,0 +1,2 @@
+
+[12/07/2026] V21.1 : Bug de couleur rouge persistante corrigé (du au drop de _statut).

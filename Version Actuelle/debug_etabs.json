@@ -1,0 +1,2122 @@
+[
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00859",
+    "Adresse": "189 AVENUE JEAN JAURES, 51100 REIMS",
+    "Ouverture": "1986-11-01",
+    "Fermeture": "1995-09-04",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01113",
+    "Adresse": "RUE DU PROF. GEORGES JEANNENEY, 33300 BORDEAUX",
+    "Ouverture": "1991-03-21",
+    "Fermeture": "2007-11-26",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01378",
+    "Adresse": "ZNE INDUS DE KERPONT, 56600 LANESTER",
+    "Ouverture": "1999-03-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00917",
+    "Adresse": "RUE DE LA MALLE, 53000 LAVAL",
+    "Ouverture": "1988-02-01",
+    "Fermeture": "1994-11-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00933",
+    "Adresse": "RUE JEAN JAURES, 27930 GRAVIGNY",
+    "Ouverture": "1988-06-01",
+    "Fermeture": "1993-10-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01360",
+    "Adresse": "37 RUE BERNARD MILLION, 45140 SAINT-JEAN-DE-LA-RUELLE",
+    "Ouverture": "1998-09-07",
+    "Fermeture": "2007-12-11",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01485",
+    "Adresse": "12 RUE DE LA FONTAINE, 65320 BORDERES-SUR-L'ECHEZ",
+    "Ouverture": "1983-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01733",
+    "Adresse": "14 IMPASSE DE CHARGES, 38300 BOURGOIN-JALLIEU",
+    "Ouverture": "1978-01-01",
+    "Fermeture": "2013-11-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02152",
+    "Adresse": "14 RUE LOUIS JOSEPH GAY-LUSSAC, 68000 COLMAR",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2004-08-07",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02780",
+    "Adresse": "11 CHEMIN NAPOLEON, 59260 LILLE",
+    "Ouverture": "2024-07-31",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00172",
+    "Adresse": "RUE DE CHAMPFLEUR, 49124 SAINT-BARTHELEMY-D'ANJOU",
+    "Ouverture": "2003-07-01",
+    "Fermeture": "2023-06-26",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00545",
+    "Adresse": "103 QUAI PAUL BERT, 37100 TOURS",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "1995-02-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00842",
+    "Adresse": "29 RUE DE LA PLANCHE DE PIERRE, 45800 SAINT-JEAN-DE-BRAYE",
+    "Ouverture": "1986-10-09",
+    "Fermeture": "1998-09-07",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01261",
+    "Adresse": "31 RUE DES LANDELLES, 35510 CESSON-SEVIGNE",
+    "Ouverture": "1995-10-16",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01345",
+    "Adresse": "ZI DE MARTIGNY, 37210 PARCAY-MESLAY",
+    "Ouverture": "1998-01-05",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01915",
+    "Adresse": "7 ALLEE DES JONCS, 73420 DRUMETTAZ-CLARAFOND",
+    "Ouverture": "2003-02-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01998",
+    "Adresse": "345 RUE GEORGES BESSE, 83600 FREJUS",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02426",
+    "Adresse": "8 RUE PARMENTIER, 92800 PUTEAUX",
+    "Ouverture": "2010-03-15",
+    "Fermeture": "2020-11-19",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02541",
+    "Adresse": "13 RUE ALEXIS CLAIRAUT, 29200 BREST",
+    "Ouverture": "2015-06-17",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02632",
+    "Adresse": "11 RUE LIRENNE, 25480 ECOLE-VALENTIN",
+    "Ouverture": "2017-11-08",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02731",
+    "Adresse": "866 BOULEVARD NATIONALE 7, 06270 VILLENEUVE-LOUBET",
+    "Ouverture": "2021-05-17",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01097",
+    "Adresse": "27 RUE DU TOUR DE L'EAU, 38400 SAINT-MARTIN-D'HERES",
+    "Ouverture": "1989-10-02",
+    "Fermeture": "2015-08-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00636",
+    "Adresse": "26 RUE GABRIEL PERI, 01100 OYONNAX",
+    "Ouverture": "1982-03-01",
+    "Fermeture": "1992-02-10",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01287",
+    "Adresse": "927 AVENUE JOLIOT CURIE, 30900 NIMES",
+    "Ouverture": "1997-01-23",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01741",
+    "Adresse": "LE VAL CHIQUET, 14130 SAINT-GATIEN-DES-BOIS",
+    "Ouverture": "1986-01-01",
+    "Fermeture": "2007-10-24",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01931",
+    "Adresse": "5 AV GEN LECLERC, 10300 SAINTE SAVINE",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2007-07-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02087",
+    "Adresse": "19 PLACE SAINT-LOUIS, 28000 CHARTRES",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2014-07-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02111",
+    "Adresse": "1150 AVENUE DE LA SALANQUE, 66000 PERPIGNAN",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2008-05-15",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02533",
+    "Adresse": "8 ZONE INDUSTRIELLE DE LA LIANE, 62360 SAINT-LEONARD",
+    "Ouverture": "2015-06-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02566",
+    "Adresse": "RUE DE LA LIBERTE, 14210 THUE ET MUE",
+    "Ouverture": "2016-06-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "🏠 Siège",
+    "SIREN": "722024742",
+    "Code Et.": "02772",
+    "Adresse": "20 RUE FRANCOIS CEVERT, 49000 ANGERS",
+    "Ouverture": "2023-06-26",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02806",
+    "Adresse": "11 RUE BOUDEVILLE, 31100 TOULOUSE",
+    "Ouverture": "2025-02-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00370",
+    "Adresse": "57 BOULEVARD TALABOT, 30000 NIMES",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "1997-01-23",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01014",
+    "Adresse": "10 RUE AMIRAL TROUDE, 29200 BREST",
+    "Ouverture": "1990-03-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00073",
+    "Adresse": "43 BOULEVARD CLAIRE, 13014 MARSEILLE",
+    "Ouverture": "1900-01-01",
+    "Fermeture": "1999-04-26",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00776",
+    "Adresse": "51 RUE TREMIERE VC ENTREPRISE, 59491 VILLENEUVE D'ASCQ",
+    "Ouverture": "1986-08-20",
+    "Fermeture": "1997-10-20",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00982",
+    "Adresse": "14 RUE DE LA SEILLE, 54320 MAXEVILLE",
+    "Ouverture": "1989-04-12",
+    "Fermeture": "1995-02-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01386",
+    "Adresse": "31 BOULEVARD FREDERIC SAUVAGE, 13014 MARSEILLE",
+    "Ouverture": "1999-04-26",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01444",
+    "Adresse": "PETIT PRE, 97232 LE LAMENTIN",
+    "Ouverture": "1999-08-01",
+    "Fermeture": "2023-06-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01501",
+    "Adresse": "1 AVENUE ROBERT SCHUMAN, 59880 SAINT-SAULVE",
+    "Ouverture": "1978-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01659",
+    "Adresse": "44 RUE DE HIRSINGUE, 68200 MULHOUSE",
+    "Ouverture": "1975-01-01",
+    "Fermeture": "2003-12-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01857",
+    "Adresse": "6 AVENUE EMILIE DE VILLENEUVE, 81100 CASTRES",
+    "Ouverture": "2002-06-26",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01907",
+    "Adresse": "32 RUE DE LA CHAPELLE, 97122 BAIE-MAHAULT",
+    "Ouverture": "1994-11-02",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02277",
+    "Adresse": "92 RUE BERNARD FERNAND, 66000 PERPIGNAN",
+    "Ouverture": "2005-09-30",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02384",
+    "Adresse": "4 RUE MARIE JEAN ANTOINE CONDORCET, 76300 SOTTEVILLE-LES-ROUEN",
+    "Ouverture": "2009-07-13",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02681",
+    "Adresse": "6 RUE DES CHATEAUX, 59700 MARCQ-EN-BARŒUL",
+    "Ouverture": "2018-08-08",
+    "Fermeture": "2024-07-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01550",
+    "Adresse": "RTE NATIONALE, 59553 CUINCY",
+    "Ouverture": "1986-09-01",
+    "Fermeture": "2007-09-26",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01220",
+    "Adresse": "54 RUE DES DOUETS, 37100 TOURS",
+    "Ouverture": "1995-02-01",
+    "Fermeture": "1998-01-05",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01303",
+    "Adresse": "6 RUE DE L'ELECTRICITE, 67800 HŒNHEIM",
+    "Ouverture": "1997-01-27",
+    "Fermeture": "2020-09-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01469",
+    "Adresse": "1 RUE DU POINT DU JOUR, 41000 BLOIS",
+    "Ouverture": "1989-11-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01584",
+    "Adresse": "3 RUE DE LAS NEOUS, 65100 LOURDES",
+    "Ouverture": "1980-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01717",
+    "Adresse": "3 RUE DE LA VERGNE, 85000 LA ROCHE-SUR-YON",
+    "Ouverture": "1991-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01790",
+    "Adresse": "21 RUE DU HANIPET, 49124 SAINT-BARTHELEMY-D'ANJOU",
+    "Ouverture": "1997-11-01",
+    "Fermeture": "2001-02-28",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01923",
+    "Adresse": "10 RUE FERNAND FOREST, 29850 GOUESNOU",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2015-06-17",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01972",
+    "Adresse": "70 RUE DE PARIS, 89000 AUXERRE",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2008-11-20",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02129",
+    "Adresse": "RUE N 6, 71240 SAINT-LOUP-DE-VARENNES",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2014-07-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02293",
+    "Adresse": "221 AVENUE DU PRESIDENT WILSON, 93210 SAINT-DENIS",
+    "Ouverture": "2007-04-06",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02376",
+    "Adresse": "27 AVENUE BENJAMIN GOMEZ, 64100 BAYONNE",
+    "Ouverture": "2008-11-27",
+    "Fermeture": "2018-03-05",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02574",
+    "Adresse": "12 CHAUSSEE JULES CESAR, 95520 OSNY",
+    "Ouverture": "2017-02-09",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02616",
+    "Adresse": "43 RUE DU TROU GRILLON, 91280 SAINT-PIERRE-DU-PERRAY",
+    "Ouverture": "2017-07-26",
+    "Fermeture": "2018-10-16",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02657",
+    "Adresse": "39 RUE JULES GUESDE, 69230 SAINT-GENIS-LAVAL",
+    "Ouverture": "2018-08-08",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01063",
+    "Adresse": "168 RUE DU CENTRE ARCO, 21160 MARSANNAY-LA-COTE",
+    "Ouverture": "1989-04-01",
+    "Fermeture": "1995-09-11",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01204",
+    "Adresse": "5 RUE EDOUARD BELIN, 60200 COMPIEGNE",
+    "Ouverture": "1994-11-02",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01402",
+    "Adresse": "28 RUE ANDRE PARANT, 90000 BELFORT",
+    "Ouverture": "1984-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01808",
+    "Adresse": "6 RUE DU CORNET, 49100 ANGERS",
+    "Ouverture": "1994-01-01",
+    "Fermeture": "2003-01-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01881",
+    "Adresse": "LOT L'ENCLOS DE JEAN, 33470 LE TEICH",
+    "Ouverture": "2002-01-01",
+    "Fermeture": "2002-12-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02079",
+    "Adresse": "106 BOULEVARD GUSTAVE FLAUBERT, 63000 CLERMONT-FERRAND",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2021-08-24",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02145",
+    "Adresse": "LE GALUS NORD, 33700 MERIGNAC",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2007-11-26",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02244",
+    "Adresse": "31 BOULEVARD FREDERIC SAUVAGE, 13014 MARSEILLE",
+    "Ouverture": "2004-05-10",
+    "Fermeture": "2009-04-12",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02459",
+    "Adresse": "175 RUE D'AGUESSEAU, 92100 BOULOGNE-BILLANCOURT",
+    "Ouverture": "2010-03-31",
+    "Fermeture": "2015-06-03",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02517",
+    "Adresse": "3 RUE DU PONT DES HALLES, 94150 RUNGIS",
+    "Ouverture": "2014-09-19",
+    "Fermeture": "2017-07-26",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02558",
+    "Adresse": "23 RUE MAUPERTUIS, 38320 EYBENS",
+    "Ouverture": "2015-08-01",
+    "Fermeture": "2025-06-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02665",
+    "Adresse": "56 BOULEVARD DE COURCERIN, 77183 CROISSY-BEAUBOURG",
+    "Ouverture": "2018-10-16",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02707",
+    "Adresse": "21 ROUTE DE LA WANTZENAU, 67800 HŒNHEIM",
+    "Ouverture": "2020-09-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00891",
+    "Adresse": "45 CHEMIN DE L'OLIVET, 06110 LE CANNET",
+    "Ouverture": "1987-09-01",
+    "Fermeture": "1994-08-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01154",
+    "Adresse": "51 RUE MOLLARD ST JEAN, 01100 OYONNAX",
+    "Ouverture": "1992-02-10",
+    "Fermeture": "1994-11-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01253",
+    "Adresse": "225 RUE DU CENTRE ARCO, 21160 MARSANNAY-LA-COTE",
+    "Ouverture": "1995-09-11",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00057",
+    "Adresse": "151 RUE SAINT-LEONARD, 49000 ANGERS",
+    "Ouverture": "1900-01-01",
+    "Fermeture": "1994-02-28",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00693",
+    "Adresse": "AVENUE CHARDONNET, 35000 RENNES",
+    "Ouverture": "1982-11-01",
+    "Fermeture": "1995-10-16",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00941",
+    "Adresse": "6 BOULEVARD ADOLPHE BILLAULT, 44200 NANTES",
+    "Ouverture": "1988-07-01",
+    "Fermeture": "2001-12-10",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01394",
+    "Adresse": "36 RUE CARNOT, 05000 GAP",
+    "Ouverture": "1999-11-02",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01493",
+    "Adresse": "34 RUE JACQUES ANQUETIL, 29000 QUIMPER",
+    "Ouverture": "1990-01-01",
+    "Fermeture": "2000-01-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01535",
+    "Adresse": "1 RUE DES CHAMPS, 24100 BERGERAC",
+    "Ouverture": "1987-01-01",
+    "Fermeture": "2003-03-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01246",
+    "Adresse": "6 AVENUE MAURICE PLONGERON, 51100 REIMS",
+    "Ouverture": "1995-09-04",
+    "Fermeture": "2009-01-23",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01758",
+    "Adresse": "54 AVENUE DE LODEVE, 34000 MONTPELLIER",
+    "Ouverture": "1976-04-01",
+    "Fermeture": "2003-12-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01873",
+    "Adresse": "64 RUE DE MONTBRON, 16000 ANGOULEME",
+    "Ouverture": "1986-11-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01899",
+    "Adresse": "10 RUE DE KERMELIN, 56890 SAINT-AVE",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02038",
+    "Adresse": "163 AVENUE DU PRESIDENT WILSON, 93210 SAINT-DENIS",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2023-07-28",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02103",
+    "Adresse": "7 RUE LAVOISIER, 25000 BESANCON",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2014-07-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02327",
+    "Adresse": "3 RUE WALTER HALLSTEIN, 10300 SAINTE-SAVINE",
+    "Ouverture": "2007-07-01",
+    "Fermeture": "2010-07-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02475",
+    "Adresse": "28 RUE DE L'AULNE, 10150 CRENEY-PRES-TROYES",
+    "Ouverture": "2010-07-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02582",
+    "Adresse": "19 BOULEVARD DE THIBAUD, 31100 TOULOUSE",
+    "Ouverture": "2017-03-13",
+    "Fermeture": "2025-02-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02756",
+    "Adresse": "565 RUE CAROLINE AIGLE, 76290 SAINT-MARTIN-DU-MANOIR",
+    "Ouverture": "2022-12-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02822",
+    "Adresse": "23 ALLEE DU GRAND COQUILLE, 45800 SAINT-JEAN-DE-BRAYE",
+    "Ouverture": "2025-07-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00586",
+    "Adresse": "1 RUE FRANCISQUE VOYTIER, 42100 SAINT-ETIENNE",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "1996-09-23",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00974",
+    "Adresse": "2 RUE BERGONIE, 17340 CHATELAILLON-PLAGE",
+    "Ouverture": "1989-04-01",
+    "Fermeture": "1993-02-28",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00503",
+    "Adresse": "85 BOULEVARD PIERRE ET MARIE CURIE, 31200 TOULOUSE",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "1998-06-24",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01006",
+    "Adresse": "34 RUE HIPPOLYTE BOYER, 18000 BOURGES",
+    "Ouverture": "1990-03-29",
+    "Fermeture": "1994-11-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01618",
+    "Adresse": "1 IMPASSE BEAUSEJOUR, 74100 VILLE-LA-GRAND",
+    "Ouverture": "1994-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01634",
+    "Adresse": "32 RUE PROUDHON, 42300 ROANNE",
+    "Ouverture": "1986-07-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01642",
+    "Adresse": "7 PLACE NICOLAS BOILEAU, 69140 RILLIEUX-LA-PAPE",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01691",
+    "Adresse": "MAURAGUE, 47130 MONTESQUIEU",
+    "Ouverture": "1993-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02046",
+    "Adresse": "22 ALLEE DES GEOMETRES, 06700 SAINT-LAURENT-DU-VAR",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2013-01-07",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02210",
+    "Adresse": "42 RUE AUGUSTIN FRESNEL, 37170 CHAMBRAY-LES-TOURS",
+    "Ouverture": "2003-07-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02418",
+    "Adresse": "265 ROUTE DE LA BARONNE, 06640 SAINT-JEANNET",
+    "Ouverture": "2010-01-18",
+    "Fermeture": "2021-08-24",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02608",
+    "Adresse": "120 RUE GEORGES ONSLOW, 34070 MONTPELLIER",
+    "Ouverture": "2017-07-17",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02764",
+    "Adresse": "6 RUE DES CLAVERIES, 49124 SAINT-BARTHELEMY-D'ANJOU",
+    "Ouverture": "2023-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02814",
+    "Adresse": "9 RUE DE L'ABBE VINCENT, 38600 FONTAINE",
+    "Ouverture": "2025-06-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00990",
+    "Adresse": "27 RUE DE BELFORT, 71100 CHALON-SUR-SAONE",
+    "Ouverture": "1989-04-01",
+    "Fermeture": "1993-10-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01212",
+    "Adresse": "5 RUE DE L'EURON, 54320 MAXEVILLE",
+    "Ouverture": "1995-02-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01279",
+    "Adresse": "13 RUE DU CRET DE MARS, 42150 LA RICAMARIE",
+    "Ouverture": "1996-09-23",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00248",
+    "Adresse": "71 RUE ANDRE KARMAN, 93300 AUBERVILLIERS",
+    "Ouverture": "2002-05-27",
+    "Fermeture": "2010-11-16",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00768",
+    "Adresse": "40 RUE DU PRESIDENT WILSON, 49300 CHOLET",
+    "Ouverture": "1986-08-20",
+    "Fermeture": "1992-04-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01352",
+    "Adresse": "1 RUE PAUL MESPLE, 31100 TOULOUSE",
+    "Ouverture": "1998-06-24",
+    "Fermeture": "2007-06-06",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01410",
+    "Adresse": "9 ALLEE DE MOUGINS, 80080 AMIENS",
+    "Ouverture": "1993-11-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02137",
+    "Adresse": "ALLEE DE LA CHARTREUSE, 84000 AVIGNON",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02160",
+    "Adresse": "21 RUE DE CHAMPFLEUR, 49124 SAINT-BARTHELEMY-D'ANJOU",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2023-01-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02236",
+    "Adresse": "2 RUE ANTOINE DE SAINT-EXUPERY, 87350 PANAZOL",
+    "Ouverture": "2003-09-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02269",
+    "Adresse": "22 RUE BERNARD FERNAND, 66000 PERPIGNAN",
+    "Ouverture": "2005-01-01",
+    "Fermeture": "2005-09-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02442",
+    "Adresse": "27 RUE DENIS PAPIN, 94200 IVRY-SUR-SEINE",
+    "Ouverture": "2010-03-31",
+    "Fermeture": "2015-03-24",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02491",
+    "Adresse": "3 RUE BATTANTS, 31140 ST ALBAN",
+    "Ouverture": "2011-04-01",
+    "Fermeture": "2016-05-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02590",
+    "Adresse": "2 RUE FERGUSSON, 62100 CALAIS",
+    "Ouverture": "2014-07-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02624",
+    "Adresse": "350 AV J R G GAUTIER DE LA LAUZIERE, 13080 AIX-EN-PROVENCE",
+    "Ouverture": "2017-10-01",
+    "Fermeture": "2018-11-28",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01022",
+    "Adresse": "562 BOULEVARD JULES DURAND, 76600 LE HAVRE",
+    "Ouverture": "1990-04-06",
+    "Fermeture": "2015-03-24",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01568",
+    "Adresse": "74 RUE DE LA FOLIE, 57050 METZ",
+    "Ouverture": "1988-11-01",
+    "Fermeture": "2003-06-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01675",
+    "Adresse": "62 AVENUE DE LA REPUBLIQUE, 93300 AUBERVILLIERS",
+    "Ouverture": "1998-01-01",
+    "Fermeture": "2007-02-28",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01949",
+    "Adresse": "27 RUE ROGER SALENGRO, 62230 OUTREAU",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2015-06-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02012",
+    "Adresse": "5 RUE DU BAILLY, 21000 DIJON",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00834",
+    "Adresse": "12 RUE FRANCOIS LEVEQUE, 74000 ANNECY",
+    "Ouverture": "1986-11-01",
+    "Fermeture": "1994-11-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01055",
+    "Adresse": "ZONE D ACTIVITE DU DIVIT, 56270 PLOEMEUR",
+    "Ouverture": "1990-02-01",
+    "Fermeture": "1999-03-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01071",
+    "Adresse": "26 RUE GEORGES LUMIERE, 72650 LA CHAPELLE-SAINT-AUBIN",
+    "Ouverture": "1989-05-01",
+    "Fermeture": "2002-03-04",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01576",
+    "Adresse": "19 RUE PIERRE BRIDET, 71100 CHALON-SUR-SAONE",
+    "Ouverture": "1993-01-01",
+    "Fermeture": "2002-12-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00321",
+    "Adresse": "245 RUE ARMAND DUTREIX, 87000 LIMOGES",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "1994-09-23",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01089",
+    "Adresse": "10 RUE LAMARTINE, 97200 FORT-DE-FRANCE",
+    "Ouverture": "1988-02-24",
+    "Fermeture": "1992-12-25",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01329",
+    "Adresse": "26 AVENUE GEORGES CLEMENCEAU, 34500 BEZIERS",
+    "Ouverture": "1997-05-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01626",
+    "Adresse": "1 RUE DE SOLFERINO, 45000 ORLEANS",
+    "Ouverture": "1989-01-02",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01683",
+    "Adresse": "12 RUE GEORGES TROUILLOT, 39000 LONS-LE-SAUNIER",
+    "Ouverture": "1995-12-30",
+    "Fermeture": "2004-06-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01840",
+    "Adresse": "11 RUE ANDRE BLONDEL, 72100 LE MANS",
+    "Ouverture": "2002-03-04",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02178",
+    "Adresse": "PARC SAINT JEAN, 57130 JOUY-AUX-ARCHES",
+    "Ouverture": "2003-06-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02251",
+    "Adresse": "62 AVENUE BOUCICAUT, 71100 CHALON-SUR-SAONE",
+    "Ouverture": "2003-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02319",
+    "Adresse": "2 AVENUE GUTENBERG, 31120 PORTET-SUR-GARONNE",
+    "Ouverture": "2007-06-06",
+    "Fermeture": "2017-03-13",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02467",
+    "Adresse": "VIEUX CHEMIN DE TOULON, 83210 LA FARLEDE",
+    "Ouverture": "2010-04-26",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02509",
+    "Adresse": "LES CHEVRES, 50470 TOLLEVAST",
+    "Ouverture": "2012-07-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02673",
+    "Adresse": "770 AV J R G GAUTIER DE LA LAUZIERE, 13080 AIX-EN-PROVENCE",
+    "Ouverture": "2018-11-28",
+    "Fermeture": "2023-06-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02715",
+    "Adresse": "10 RUE OLOF PALME, 92110 CLICHY",
+    "Ouverture": "2020-11-19",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02723",
+    "Adresse": "23 RUE FRANCOIS JACOB, 92500 RUEIL-MALMAISON",
+    "Ouverture": "2020-11-19",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00537",
+    "Adresse": "CHEMIN PAUL MADON, 83160 LA VALETTE-DU-VAR",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "2003-12-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01238",
+    "Adresse": "23  PATIO DE CLUNY, 97233 SCHOELCHER",
+    "Ouverture": "1994-08-01",
+    "Fermeture": "1999-08-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01295",
+    "Adresse": "6 RUE JEAN JAURES, 92800 PUTEAUX",
+    "Ouverture": "1997-02-01",
+    "Fermeture": "2002-05-27",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01121",
+    "Adresse": "16 RUE LEON BOURGEOIS, 63170 AUBIERE",
+    "Ouverture": "1991-10-28",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01543",
+    "Adresse": "23 RUE D'ALSACE LORRAINE, 58000 NEVERS",
+    "Ouverture": "1991-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01667",
+    "Adresse": "359 BOULEVARD JEAN MOULIN, 62400 BETHUNE",
+    "Ouverture": "1988-07-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01725",
+    "Adresse": "883 FAUBOURG MONTMELIAN, 73000 CHAMBERY",
+    "Ouverture": "1988-10-02",
+    "Fermeture": "2003-05-19",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01816",
+    "Adresse": "RUE JEAN BOUIN, 50100 CHERBOURG-EN-COTENTIN",
+    "Ouverture": "2001-06-01",
+    "Fermeture": "2012-07-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01832",
+    "Adresse": "11 RUE DE LA PETITE MEILLERAIE, 44840 LES SORINIERES",
+    "Ouverture": "2001-12-10",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01980",
+    "Adresse": "50 AVENUE MAURICE PLANES, 34070 MONTPELLIER",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2017-07-17",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02020",
+    "Adresse": "5 AVENUE DE L'EUROPE, 64000 PAU",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02061",
+    "Adresse": "2 ROUTE DE MONTFAVET, 84000 AVIGNON",
+    "Ouverture": "2001-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02095",
+    "Adresse": "7 RUE DES PASSEROSES, 17340 CHATELAILLON-PLAGE",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2020-04-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02194",
+    "Adresse": "33 RUE DES TROIS FRONTIERES, 68110 ILLZACH",
+    "Ouverture": "2003-12-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02368",
+    "Adresse": "5 RUE DE L'ESCAUT, 51100 REIMS",
+    "Ouverture": "2009-01-23",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02434",
+    "Adresse": "151 AV IBRAHIM ALI, 13015 MARSEILLE 15EME",
+    "Ouverture": "2009-04-12",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02483",
+    "Adresse": "2 RUE FAIDHERBE, 59810 LESQUIN",
+    "Ouverture": "2010-10-01",
+    "Fermeture": "2011-06-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02640",
+    "Adresse": "140 CHEMIN DE BAREYRE, 40300 PEYREHORADE",
+    "Ouverture": "2018-03-05",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02749",
+    "Adresse": "16 RUE JEAN MERMOZ, 63800 COURNON-D'AUVERGNE",
+    "Ouverture": "2021-07-05",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00099",
+    "Adresse": "44 RUE QUESNEY, 76300 SOTTEVILLE-LES-ROUEN",
+    "Ouverture": "1900-01-01",
+    "Fermeture": "1997-05-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00925",
+    "Adresse": "150 RUE DU 8 MAI 1945, 69100 VILLEURBANNE",
+    "Ouverture": "1988-04-06",
+    "Fermeture": "2003-12-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01436",
+    "Adresse": "LES VIGNAUDS, 19270 USSAC",
+    "Ouverture": "1995-07-01",
+    "Fermeture": "2002-12-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01451",
+    "Adresse": "23 LOT DU ROCHER, 61100 LANDISACQ",
+    "Ouverture": "1983-01-01",
+    "Fermeture": "2005-12-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01592",
+    "Adresse": "11 RUE PAUL DAUTIER, 78140 VELIZY-VILLACOUBLAY",
+    "Ouverture": "1998-01-01",
+    "Fermeture": "2010-03-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00958",
+    "Adresse": "15 RUE ARISTIDE BRIAND, 64100 BAYONNE",
+    "Ouverture": "1988-10-17",
+    "Fermeture": "1994-10-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01048",
+    "Adresse": "62 RUE MARC SEGUIN, 22950 TREGUEUX",
+    "Ouverture": "1990-05-15",
+    "Fermeture": "2014-09-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01105",
+    "Adresse": "5 RUE CHARLES GIDE, 61000 ALENCON",
+    "Ouverture": "1989-08-18",
+    "Fermeture": "1994-11-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01162",
+    "Adresse": "10 RUE LAFOREST, 13005 MARSEILLE",
+    "Ouverture": "1993-02-09",
+    "Fermeture": "1993-02-09",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01428",
+    "Adresse": "LES BOUEIX, 23600 MALLERET-BOUSSAC",
+    "Ouverture": "1990-04-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01527",
+    "Adresse": "3 ROUTE VIEILLE ROUTE D'YZOSSE, 40100 DAX",
+    "Ouverture": "1989-11-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01709",
+    "Adresse": "325 RUE VICTOR PIERRE BRUNEL, 49400 SAUMUR",
+    "Ouverture": "1997-05-14",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01774",
+    "Adresse": "154 RUE DU KRUYSBELLAERT, 59640 DUNKERQUE",
+    "Ouverture": "1989-04-01",
+    "Fermeture": "2007-03-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01782",
+    "Adresse": "11 ROUTE DE KEROURVOIS, 29500 ERGUE-GABERIC",
+    "Ouverture": "2000-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01824",
+    "Adresse": "ROUTE DE DIEPPE, 76590 TORCY-LE-PETIT",
+    "Ouverture": "1989-07-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01964",
+    "Adresse": "20 RUE JOSEPH CUGNOT, 37300 JOUE-LES-TOURS",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2003-07-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02186",
+    "Adresse": "27 AV DES SAULES, 69310 OULLINS-PIERRE-BENITE",
+    "Ouverture": "2003-12-01",
+    "Fermeture": "2018-08-08",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02228",
+    "Adresse": "1ERE AVENUE, 06510 CARROS",
+    "Ouverture": "2003-04-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02285",
+    "Adresse": "71 AVENUE DES ALPES, 06800 CAGNES-SUR-MER",
+    "Ouverture": "2007-01-01",
+    "Fermeture": "2010-01-18",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02350",
+    "Adresse": "RUE DES ISLES, 89470 MONETEAU",
+    "Ouverture": "2008-11-20",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02525",
+    "Adresse": "LE CLOS LABEDOYERE, 76700 HARFLEUR",
+    "Ouverture": "2015-03-24",
+    "Fermeture": "2022-12-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01030",
+    "Adresse": "152 AVENUE DE LA SALANQUE, 66000 PERPIGNAN",
+    "Ouverture": "1990-05-19",
+    "Fermeture": "1994-11-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01139",
+    "Adresse": "3 RUE FERDINAND DE LESSEPS, 60200 COMPIEGNE",
+    "Ouverture": "1991-12-18",
+    "Fermeture": "1994-11-02",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01170",
+    "Adresse": "54 RUE DE LA PAIX, 97233 SCHŒLCHER",
+    "Ouverture": "1992-12-25",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01196",
+    "Adresse": "9  RPE PONT NEUF, 87000 LIMOGES",
+    "Ouverture": "1994-09-23",
+    "Fermeture": "2003-09-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01311",
+    "Adresse": "20 RUE BLAISE PASCAL, 76140 LE PETIT-QUEVILLY",
+    "Ouverture": "1997-05-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01337",
+    "Adresse": "1 RUE DES CHATEAUX, 59700 MARCQ-EN-BARŒUL",
+    "Ouverture": "1997-10-20",
+    "Fermeture": "2018-08-08",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01477",
+    "Adresse": "RES DE NOMAZY, 03000 MOULINS",
+    "Ouverture": "1979-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01519",
+    "Adresse": "71 RUE DE LA PRAIRIE, 88100 SAINT-DIE-DES-VOSGES",
+    "Ouverture": "1982-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00719",
+    "Adresse": "7 RUE DU SUNDGAU, 67100 STRASBOURG",
+    "Ouverture": "1982-05-01",
+    "Fermeture": "1997-01-27",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "00875",
+    "Adresse": "51 AVENUE LALANNE, 64140 BILLERE",
+    "Ouverture": "1987-09-09",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01147",
+    "Adresse": "8 RUE DE TOURAINE, 14000 CAEN",
+    "Ouverture": "1991-10-01",
+    "Fermeture": "2007-04-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01188",
+    "Adresse": "7 CHEMIN DE L'INDUSTRIE, 06110 LE CANNET",
+    "Ouverture": "1994-08-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01600",
+    "Adresse": "RUE YOURI GAGARINE, 62100 CALAIS",
+    "Ouverture": "1986-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01766",
+    "Adresse": "26 AVENUE MARECHAL JOFFRE, 34500 BEZIERS",
+    "Ouverture": "1990-01-01",
+    "Fermeture": "2002-12-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01865",
+    "Adresse": "RTE DE ST LEGIER, 17600 LE GUA",
+    "Ouverture": "1994-01-01",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "01956",
+    "Adresse": "3 RUE DU PRE BREDA, 51530 MARDEUIL",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2005-02-21",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02004",
+    "Adresse": "290 RUE JOLIOT CURIE LES VIGNES, 83130 LA GARDE",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2010-04-26",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02053",
+    "Adresse": "64200 ARCANGUES",
+    "Ouverture": "2003-03-31",
+    "Fermeture": "2008-11-27",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02202",
+    "Adresse": "4 AVENUE DES ORANGERS, 94380 BONNEUIL-SUR-MARNE",
+    "Ouverture": "2004-01-01",
+    "Fermeture": "2010-03-31",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02301",
+    "Adresse": "195 RUE VERTE, 14790 MOUEN",
+    "Ouverture": "2007-04-01",
+    "Fermeture": "2016-06-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02335",
+    "Adresse": "24 ALLEE FELIX NADAR, 33700 MERIGNAC",
+    "Ouverture": "2007-11-26",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02343",
+    "Adresse": "9 RUE JACQUES CHARLES, 45380 LA CHAPELLE-SAINT-MESMIN",
+    "Ouverture": "2007-12-11",
+    "Fermeture": "2025-07-01",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02392",
+    "Adresse": "18 AVENUE DE GRASSE, 06400 CANNES",
+    "Ouverture": "2009-10-01",
+    "Fermeture": "2021-08-24",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02400",
+    "Adresse": "9 QUAI DE DION BOUTON, 92800 PUTEAUX",
+    "Ouverture": "2010-01-25",
+    "Fermeture": "2015-09-30",
+    "Sources": "INSEE",
+    "_statut": "🔴"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02699",
+    "Adresse": "1 RUE DE LA MISSION, 17810 SAINT-GEORGES-DES-COTEAUX",
+    "Ouverture": "2020-04-30",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  },
+  {
+    "Type": "📍 Second.",
+    "SIREN": "722024742",
+    "Code Et.": "02798",
+    "Adresse": "ZAC MANHITY, 97232 LE LAMENTIN",
+    "Ouverture": "2023-06-30",
+    "Fermeture": "",
+    "Sources": "INSEE",
+    "_statut": "🟢"
+  }
+]

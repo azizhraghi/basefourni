@@ -1,35 +1,34 @@
 # =============================================================
 #  CONFIG — Agent IA Audit Entreprises — Evoriel
-#  Remplir les clés API après inscription (voir README.md)
+#  Les clés API sont chargées depuis le fichier .env
 # =============================================================
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # ── INSEE Sirene ────────────────────────────────────────────
-# Inscription gratuite : https://portail.api.insee.fr
-# Après inscription : Applications → Nouvelle app → Sirene V3.11
-# Copier la "Consumer Key" ci-dessous
-INSEE_API_KEY = "6eaf0377-dfe6-4bba-af03-77dfe65bba58"  # ex: "aBcDeFgH1234..."
+INSEE_API_KEY = os.getenv("INSEE_API_KEY", "")
 
 # ── INPI / Registre National des Entreprises ────────────────
-# Inscription gratuite : https://data.inpi.fr
-# Cliquer "Créer un compte professionnel"
-INPI_LOGIN = "najd.benthabet@gmail.com"     # Votre email data.inpi.fr
-INPI_PASSWORD = "Aco*97661271*"  # Votre mot de passe data.inpi.fr
+INPI_LOGIN    = os.getenv("INPI_LOGIN", "")
+INPI_PASSWORD = os.getenv("INPI_PASSWORD", "")
 
-# ── LLMs (déjà configurés) ──────────────────────────────────
-# Groq — ultra-rapide — interprétation texte libre (Kbis collé)
-GROQ_API_KEY = "votre_cle_groq_ici"
-GROQ_MODEL   = "llama-3.3-70b-versatile"
+# ── Pappers API ─────────────────────────────────────────────
+PAPPERS_API_KEY = os.getenv("PAPPERS_API_KEY", "")
 
-# Mistral — résumés d'écarts en français naturel
-MISTRAL_API_KEY = "votre_cle_mistral_ici"
+# ── LLMs ────────────────────────────────────────────────────
+GROQ_API_KEY    = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL      = "llama-3.3-70b-versatile"
+
+MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "")
 MISTRAL_MODEL   = "mistral-small-latest"
 
 # ── Paramètres de scraping ──────────────────────────────────
-SCRAPING_DELAY_MIN  = 3    # secondes minimum entre requêtes
-SCRAPING_DELAY_MAX  = 8    # secondes maximum entre requêtes
-SCRAPING_TIMEOUT    = 30   # timeout page (secondes)
-HEADLESS_BROWSER    = True # False = affiche le navigateur (debug)
-PRIVATE_BROWSING    = True # True = navigateur isolé (incognito) + fingerprint randomisé anti-bot
+SCRAPING_DELAY_MIN  = 2    # secondes minimum entre requêtes
+SCRAPING_DELAY_MAX  = 5    # secondes maximum entre requêtes
+SCRAPING_TIMEOUT    = 15   # timeout page (secondes)
 
 # ── Paramètres de concordance ───────────────────────────────
 SIMILARITY_THRESHOLD = 85  # % similarité raison sociale (rapidfuzz)

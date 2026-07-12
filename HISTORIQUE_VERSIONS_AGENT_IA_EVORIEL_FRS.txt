@@ -285,3 +285,20 @@ CORRIGÉ :
 SUPPRIMÉ :
 - (Versions antérieures)
 ------------------------------------------------------------------------------------------------------------------------------------
+
+
+************************************************************************************************************************************
+VERSION : V21
+DATE : 12/07/2026
+------------------------------------------------------------------------------------------------------------------------------------
+AJOUTÉ :
+- Filtre Type (Principales/Secondaires) dans l'onglet Établissements
+- Déduplication par SIRET des établissements entre sources
+MODIFIÉ :
+- Suppression des date range pickers
+CORRIGÉ :
+- Affichage de la date de fermeture des établissements dans insee.py
+
+--- V21.1 (12/07/2026) ---
+- Correction couleur table etablissements (vert/rouge).
+- Fusion data.gouv et entreprises.gouv dans la table principale.

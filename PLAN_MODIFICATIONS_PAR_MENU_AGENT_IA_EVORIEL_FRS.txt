@@ -138,3 +138,17 @@ V11/V10 — 12/07/2026 a 03:54
 LÉGENDE :
   [+] = Ajouté    [~] = Modifié    [✓] = Corrigé    [-] = Supprimé
 ====================================================================================================================================
+
+
+====================================================================================================================================
+V21 - Améliorations de l'onglet Établissements
+====================================================================================================================================
+Objectif : Refonte de la section Établissements avec ajout de filtres avancés et correction des dates de fermeture.
+  - Ajout des filtres par Type (Tous, Principales, Secondaires)
+  - Suppression des filtres par Date (Ouverture/Fermeture)
+  - Correction du bug d'affichage de la date de fermeture pour les établissements fermés dans insee.py
+  - Déduplication par SIRET pour consolider les données.
+
+--- V21.1 ---
+1. app.py : Fix bug color_rows pour afficher le vert pour Actifs.
+2. app.py : Deduplication des sources data.gouv.fr et entreprises.gouv.fr.

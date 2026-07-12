@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.streamlit/
+*.xlsx
+*.xls
+.git/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/

@@ -40,7 +40,7 @@ class INSEEConnector(BaseConnector):
 
     # ── Mode 1 : API officielle avec clé ──────────────────────
     def _fetch_with_key(self, siren: str) -> dict:
-        url_api = f"{self.API_BASE_V3}/siret?q=siren:{siren}"
+        url_api = f"{self.API_BASE_V3}/siret?q=siren:{siren}&nombre=1000"
         url_fiche = self.FICHE_URL.format(siren=siren)
         headers = {
             "Authorization": f"Bearer {INSEE_API_KEY}",
@@ -77,13 +77,22 @@ class INSEEConnector(BaseConnector):
                 adresse_etab = self._build_adresse_insee(etab.get("adresseEtablissement", {}))
                 if etab.get("etablissementSiege", False):
                     siege_adresse = adresse_etab
-                adresse_etab = self._build_adresse_insee(etab.get("adresseEtablissement", {}))
+                # Extract true closure date (earliest consecutive 'F' period)
+                date_fermeture = periode_etab.get("dateFin") if etat_etab == "A" else None
+                if etat_etab != "A":
+                    for p in etab.get("periodesEtablissement", []):
+                        if p.get("etatAdministratifEtablissement") == "F":
+                            date_fermeture = p.get("dateDebut")
+                        else:
+                            break
+
                 etablissements.append({
                     "siret": etab.get("siret"),
                     "adresse": adresse_etab,
                     "est_siege": etab.get("etablissementSiege", False),
                     "statut": statut_etab,
-                    "date_fermeture": periode_etab.get("dateFin"),
+                    "date_ouverture": etab.get("dateCreationEtablissement"),
+                    "date_fermeture": date_fermeture,
                     "enseigne": periode_etab.get("enseigne1Etablissement"),
                 })
 
@@ -94,11 +103,12 @@ class INSEEConnector(BaseConnector):
                 siege_siret = siege_etab["siret"]
 
             return {
-                "raison_sociale": (periode.get("denominationUniteLegale") or
+                "raison_sociale": (unite.get("denominationUniteLegale") or periode.get("denominationUniteLegale") or
+                                   f"{unite.get('nomUniteLegale', '')} {unite.get('prenomUsuelUniteLegale', '')}".strip() or
                                    f"{periode.get('nomUniteLegale', '')} {periode.get('prenomUsuelUniteLegale', '')}".strip() or None),
                 "siren": siren_retour,
                 "siret_siege": siege_siret or None,
-                "forme_juridique": periode.get("categorieJuridiqueUniteLegale") or None,
+                "forme_juridique": unite.get("categorieJuridiqueUniteLegale") or periode.get("categorieJuridiqueUniteLegale") or None,
                 "adresse_siege": siege_adresse,
                 "statut": statut,
                 "date_creation": unite.get("dateCreationUniteLegale") or None,
@@ -151,6 +161,7 @@ class INSEEConnector(BaseConnector):
                     "adresse": etab.get("adresse") or etab.get("geo_adresse"),
                     "est_siege": etab.get("est_siege", False),
                     "statut": statut_etab,
+                    "date_ouverture": etab.get("date_creation"),
                     "date_fermeture": etab.get("date_fermeture"),
                     "enseigne": etab.get("enseigne_1"),
                 })
